@@ -707,7 +707,9 @@ const store = {
 let reactions = store.get('pg_reactions', {});
 /* 운영 지표: 카드 노출, 링크 클릭, 돌아옴, 반응, 7일 내 재방문 등. 지금은 이 기기에만 집계, 정식 버전에서 서버로 보냄 */
 const EV = store.get('pg_ev', {});
-function track(type, id){ const k = id ? type+':'+id : type; EV[k]=(EV[k]||0)+1; store.set('pg_ev', EV); }
+function track(type, id){ const k = id ? type+':'+id : type; EV[k]=(EV[k]||0)+1; store.set('pg_ev', EV);
+  // 들르기·카드 열기·반응·영상 클릭은 Clarity 사용자 지정 이벤트로도 보내서 광장 후보를 고를 때 써요 (개인 정보 없음, 작품 id만)
+  if(id && (type==='click_out'||type==='card_view'||type==='reaction'||type==='yt_video')){ try{ if(typeof window.clarity==='function') window.clarity('event', (type==='click_out'?'visit':type)+'_'+id); }catch(e){} } }
 (function(){ const now=Date.now(), last=Number(store.get('pg_last',0))||0;
   if(last && now-last < 7*864e5 && new Date(last).toDateString()!==new Date(now).toDateString()) track('revisit7');
   store.set('pg_last', now); })();

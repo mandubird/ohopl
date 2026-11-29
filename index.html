@@ -441,6 +441,8 @@ button{cursor:pointer}
       <div><b>🛠 도구 섬</b><p>써 보면 쓸모 있는 디지털 도구를 모은 섬이에요. 마을 동쪽 골목 끝에서 보이지 않는 다리를 건너면 나와요.</p><small id="islandMeta"></small></div>
       <button class="btn go" id="goIsland" type="button">마을에서 섬으로 가기</button>
     </section>
+    <h3 class="sec-title" id="ytTitle">▶ 오호아재가 해 본 게임 <small>유튜브에서 보고 왔다면 여기서 바로</small></h3>
+    <div class="feat-row" id="ytRow"></div>
     <section class="moods" id="moods" aria-label="이럴 때 오호플"><h3 class="sec-title">이럴 때 오호플 <small>지금 하고 싶은 걸 골라 보세요</small></h3><div class="mood-row" id="moodRow"></div></section>
     <section class="island-intro" id="playIntro">
       <div><b>🎠 놀이 섬</b><p>새로 들어온 재밌는 놀이가 모이는 섬이에요. 서쪽 골목 끝 무지개 다리를 건너면 회전목마가 돌아요.</p></div>
@@ -505,11 +507,11 @@ button{cursor:pointer}
     <div class="ld-bar" aria-hidden="true"><i></i></div>
     <p class="ld-state" id="ldState">마을을 짓는 중이에요. 휴대폰에서는 조금 걸릴 수 있어요.</p>
     <nav class="ld-picks" aria-label="기다리는 동안 바로 해 보기">
-      <p>기다리는 동안 바로 해 보기</p>
+      <p>▶ 오호아재 영상 속 게임, 바로 해 보기</p>
+      <a href="https://sajangnim.pages.dev" target="_blank" rel="noopener">사장으로 살아남기 <span>놀이 ↗</span></a>
+      <a href="https://heok.kr/" target="_blank" rel="noopener">헉! <span>놀이 ↗</span></a>
       <a href="https://1in8b.life" target="_blank" rel="noopener">80억 분의 1 <span>놀이 ↗</span></a>
-      <a href="https://hanjanhae.pages.dev" target="_blank" rel="noopener">한잔해 <span>놀이 ↗</span></a>
-      <a href="https://zonetwogames.itch.io/hadal" target="_blank" rel="noopener">HADAL 하달 <span>탐험 ↗</span></a>
-      <a href="https://mugunghwa.pages.dev" target="_blank" rel="noopener">무궁화 꽃이 피었습니다 <span>놀이 ↗</span></a>
+      <a href="https://dorivoltgames.github.io/chosen-wizard" target="_blank" rel="noopener">선택받은 마법사 <span>놀이 ↗</span></a>
     </nav>
     <nav class="ld-nav" aria-label="오호플 둘러보기"><a href="https://ohopl.com/works/play/">놀이(웹게임)</a><a href="https://ohopl.com/works/tools/">도구</a><a href="https://ohopl.com/works/">작품 전체</a><a href="https://ohopl.com/posts/">발견 노트</a><a href="https://ohopl.com/guide/">가이드</a><a href="https://ohopl.com/monthly/">이달의 오호플</a><a href="https://ohopl.com/season/christmas/">크리스마스에 할 것</a><a href="https://ohopl.com/about/">오호플이란?</a><a href="https://ohopl.com/privacy/">개인정보처리방침</a></nav>
   </div>
@@ -660,6 +662,16 @@ const TOOL_WORKS = [
 // 큰길 카드 썸네일: 작품 첫 화면을 직접 찍어 /thumbs/에 둔 것만 (요청하면 내림)
 const THUMBS = new Set(['moonjar','puzzlemaker','hitofude','daebakmap','muromachi','sukibare','jinsei','pamun','kanjigarden','synfield','3droll','bogidadi','jaebeol','beamline','onepush','waggle','layerade','plinkwell','catblock','soundgo','camino','ssulo','getdeck','dontblink','fruitzip','wishtree','sainokawara','driplab','hanjanhae','onulsajang','hadal','summit','restorer','eightbil','mugunghwa','photobooth','kimbap','rocky','geungrak','smash','neuseun','gyeoljae','jasu','gazua','wizard','sajang','domang','dental','heok','geunimti','imongu','warlords','mangmang','nolda','museum','mellomi','julseo','hangang','hypeseoul','lightsout','wakato','haewoo','eunha','dallyeo','onsuim','crossero','sansa','hodadak','ezpz','labchure','triplist','fridge','devicecheck','illog','variouslearn','aptinsight','cybernetic','slatebloc','myearthtoy','gonfetti','mongdor']);
 const THUMB_BASE = 'https://ohopl.com/thumbs/';
+// 오호아재 유튜브에 나온 게임 (최신 영상 순). v: 대표 쇼츠 id. 영상이 새로 나오면 여기 맨 앞에 추가.
+const YT_WORKS = [
+  {id:'sajang', v:'ayw4gUxU5Ig'},
+  {id:'heok', v:'wHFiDOmObcI'},
+  {id:'eightbil', v:'nGcbI4lPZos'},
+  {id:'beamline', v:'HyVbSdEk_7o'},
+  {id:'wizard'},
+];
+const YT_CHANNEL = 'https://www.youtube.com/channel/UCvJzrFknk4V-WiTaJlCkZTQ';
+const ytOf = id => YT_WORKS.find(y=>y.id===id);
 const ALL_WORKS = WORKS.concat(HIDDEN_WORKS, FAITH_WORKS, TOOL_WORKS);
 // 지난 가게: 마을에서는 뺐지만 작품 페이지는 남겨 두는 곳
 const PAST_WORKS = [
@@ -1186,6 +1198,38 @@ const ringAngles=[-38,38,-142,142];
 await __y(); ringWorks.forEach((w,i)=>{ const a=ringAngles[i]*Math.PI/180; const r=21;
   makeShop(w, Math.cos(a)*r, Math.sin(a)*r, 0, 0, 'mid'); });
 
+// 광장 입구 게시판: 오호아재 유튜브에 나온 게임 (유튜브 보고 온 사람이 바로 찾게)
+await __y(); (function makeYtBoard(){
+  const list=YT_WORKS.map(y=>byId[y.id]).filter(Boolean).slice(0,6); if(!list.length) return;
+  const g=new THREE.Group(); g.position.set(-7.0,0,24.2); g.rotation.y=0.45;
+  const W=7.6, H=4.6, y0=1.5;
+  [-W/2+0.25, W/2-0.25].forEach(x=>{ const post=mesh(new THREE.BoxGeometry(0.28,y0+H+0.3,0.28),'#6b4a2e'); post.position.set(x,(y0+H+0.3)/2,-0.02); g.add(post); });
+  const back=mesh(new THREE.BoxGeometry(W,H,0.18),'#3a2a1c'); back.position.set(0,y0+H/2,-0.1); g.add(back);
+  // 머리판
+  const hc=document.createElement('canvas'); hc.width=1024; hc.height=150; const hx=hc.getContext('2d');
+  hx.fillStyle='#e8433a'; hx.fillRect(0,0,1024,150); hx.fillStyle='#fff'; hx.textAlign='center'; hx.textBaseline='middle';
+  hx.font="700 66px 'Jua','IBM Plex Sans KR',sans-serif"; hx.fillText('▶ 오호아재가 해 본 게임',512,64); hx.font="500 30px 'IBM Plex Sans KR',sans-serif"; hx.fillText('유튜브에서 본 그 게임, 눌러서 바로 해 보세요',512,122);
+  const ht=new THREE.CanvasTexture(hc); ht.anisotropy=4;
+  const head=new THREE.Mesh(new THREE.PlaneGeometry(W-0.3,(W-0.3)*150/1024), new THREE.MeshBasicMaterial({map:ht, toneMapped:false})); head.position.set(0,y0+H-0.62,0.01); g.add(head);
+  // 작품 칸 (3x2)
+  const cols=3, tw=(W-0.6)/cols-0.15, th=tw*0.72;
+  list.forEach((w,i)=>{
+    const c=document.createElement('canvas'); c.width=320; c.height=230; const x=c.getContext('2d'); const T=TYPES[w.type];
+    const draw=img=>{ x.fillStyle=T.color; x.fillRect(0,0,320,230); if(img){ const r=Math.max(320/img.width,180/img.height), iw=img.width*r, ih=img.height*r; x.drawImage(img,(320-iw)/2,(180-ih)/2,iw,ih); }
+      else { x.fillStyle='rgba(255,255,255,.9)'; x.font="700 90px 'Jua',sans-serif"; x.textAlign='center'; x.textBaseline='middle'; x.fillText(w.name.replace(/[^가-힣A-Za-z0-9]/g,'').slice(0,1),160,92); }
+      x.fillStyle='#fffdf5'; x.fillRect(0,180,320,50); x.fillStyle='#222'; x.font="700 28px 'IBM Plex Sans KR',sans-serif"; x.textAlign='center'; x.textBaseline='middle';
+      x.fillText(w.name.length>12? w.name.slice(0,11)+'…' : w.name,160,206); };
+    draw(null);
+    const t=new THREE.CanvasTexture(c); t.anisotropy=4;
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(tw,th), new THREE.MeshBasicMaterial({map:t, toneMapped:false}));
+    const col=i%cols, row=Math.floor(i/cols);
+    m.position.set(-W/2+0.3+tw/2+0.075+col*(tw+0.15), y0+H-1.45-th/2-row*(th+0.16), 0.02);
+    m.userData.wid=w.id; g.add(m); clickables.push(m);
+    if(THUMBS.has(w.id)){ const im=new Image(); im.crossOrigin='anonymous'; im.onload=()=>{ try{ draw(im); t.needsUpdate=true; }catch(e){ draw(null); t.needsUpdate=true; } }; im.src=THUMB_BASE+w.id+'.webp'; }
+  });
+  scene.add(g); colliders.push({x:-7.0,z:24.2,r:3.2});
+})();
+
 // 주변 작은 섬들
 makeMiniIsland(-92, 6, 30, 10, 'arch');
 makeMiniIsland(-80, -4, 56, 6, 'stones');
@@ -1221,7 +1265,7 @@ await __y(); placeAlley(westAlley, WORKS.filter(w=>w.zone==='골목' && w.side==
 await __y(); placeAlley(eastAlley, WORKS.filter(w=>w.zone==='골목' && w.side==='east'));
 
 /* ---------- 숨은 가게 ---------- */
-const reserved=[]; // 무작위 나무가 덮지 않게 비워 둘 자리 [x,z,r]
+const reserved=[[-5.2,27.5,4.2]]; // 무작위 나무가 덮지 않게 비워 둘 자리 [x,z,r] (첫 번째: 오호아재 게시판 앞)
 const treasures=[];
 let found = store.get('pg_found', []); if(!Array.isArray(found)) found=[];
 function canvasTex(w,h,draw){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d')); const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t; }
@@ -1878,7 +1922,7 @@ treasures.forEach(t=>{ if(found.includes(t.id)){ const sgn=signs.find(x=>x.m===t
 /* ---------- 계절 꾸밈 ---------- */
 const seasonGroups={spring:new THREE.Group(), summer:new THREE.Group(), autumn:new THREE.Group(), winter:new THREE.Group()};
 Object.values(seasonGroups).forEach(g=>{ g.visible=false; scene.add(g); });
-const SEASON_TREES=[[-6.5,18],[6.5,22],[-6.5,30],[6.5,34],[-6.5,42],[6.5,46],[-9,-56],[9,-56]];
+const SEASON_TREES=[[-6.5,18],[6.5,22],[-10,33.5],[6.5,34],[-6.5,42],[6.5,46],[-9,-56],[9,-56]];
 SEASON_TREES.forEach(([x,z])=>reserved.push([x,z,2.4]));
 function leafTree(x,z,cols,group){
   const g=new THREE.Group();
@@ -2351,7 +2395,7 @@ function openCard(id){
   const T=TYPES[w.type];
   const band=$('cardBand'); band.style.setProperty('--c', w.vacant ? '#9aa0b4' : T.color); band.dataset.glyph = w.name.replace(/[^가-힣A-Za-z0-9]/g,'').slice(0,1);
   $('cardBadges').innerHTML='';
-  const badges = w.vacant ? ['입점 대기', w.zone] : [T.ko, w.zone]; if(w.featured) badges.push('이번 주 광장'); if(w.moved) badges.push('이사 옴'); if(visited.includes(id)) badges.push('도장 받음');
+  const badges = w.vacant ? ['입점 대기', w.zone] : [T.ko, w.zone]; if(w.featured) badges.push('이번 주 광장'); if(w.moved) badges.push('이사 옴'); if(ytOf(id)) badges.push('▶ 오호아재 영상'); if(visited.includes(id)) badges.push('도장 받음');
   badges.forEach(b=>{ const s=document.createElement('span'); s.className='badge'; s.textContent=b; $('cardBadges').appendChild(s); });
   $('cardTitle').textContent=w.name;
   $('cardDesc').textContent=w.desc;
@@ -2382,6 +2426,7 @@ function openCard(id){
   } else {
     const b=document.createElement('span'); b.className='btn go'; b.setAttribute('aria-disabled','true'); b.textContent='주소 확인 중'; act.appendChild(b);
   }
+  { const y=ytOf(id); if(y && !w.vacant){ const v=document.createElement('a'); v.className='btn'; v.href=y.v? 'https://www.youtube.com/shorts/'+y.v : YT_CHANNEL; v.target='_blank'; v.rel='noopener'; v.textContent='▶ 오호아재 영상'; v.addEventListener('click',()=>track('yt_video', id)); act.appendChild(v); } }
   if(!$('grid').hidden){
     const f=document.createElement('button'); f.type='button'; f.className='btn'; f.textContent='마을에서 찾기';
     f.addEventListener('click', ()=>{ closeCard(); showGrid(false); goTo(id); }); act.appendChild(f);
@@ -2606,6 +2651,7 @@ function renderTiles(){
   const toks=q.split(/\s+/).filter(t=>t.length>=2);
   const hit=w=>{ const hay=(w.name+' '+w.desc+' '+w.share+' '+TYPES[w.type].ko+' '+(TYPES[w.type].kw||'')).toLowerCase(); return hay.includes(q) || toks.some(t=>hay.includes(t) || (t.length>=3 && hay.includes(t.slice(0,2)))); };
   const match=w=> (filter==='ALL'||area||w.type===filter) && (!q || hit(w));
+  const yr=$('ytRow'); yr.innerHTML=''; const ytList=YT_WORKS.map(y=>byId[y.id]).filter(w=>w && match(w)); ytList.forEach(w=>yr.appendChild(tile(w,true))); $('ytTitle').hidden = yr.hidden = ytList.length===0;
   const f=$('feat'); f.innerHTML='';
   const featList=WORKS.filter(w=>w.featured && match(w));
   featList.forEach(w=>f.appendChild(tile(w,true)));

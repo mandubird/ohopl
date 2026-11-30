@@ -67,6 +67,7 @@ const COLORS = {PLAY:'#7b5cff', USE:'#13a17d', CREATE:'#ef4680', LEARN:'#2b8fd6'
 const head = (title, desc, url, img, ld) => `<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0717185892763061" crossorigin="anonymous"></script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z9y4o7hjla");</script>
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="오호플"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}">
@@ -84,7 +85,8 @@ fs.rmSync(path.join(ROOT, 'w'), {recursive:true, force:true});
 for (const w of works) {
   const T = D.TYPES[w.type], url = pageUrl(w), img = thumb(w) || `${BASE}/og-image.png`;
   const title = `${w.name} — ${T.ko} | 오호플`;
-  const desc = `${w.desc} ${w.note ? '(' + w.note + ')' : ''}`.trim().slice(0, 155);
+  const desc0 = `${w.desc} ${w.note ? '(' + w.note + ')' : ''}`.trim();
+  const desc = (desc0.length < 90 ? desc0 + ' 설치 없이 브라우저에서 바로 해 보는 작품을 오호플이 직접 써 보고 골라 소개해요.' : desc0).slice(0, 155);
   const kw = [w.name, T.ko, ...(T.kw || '').split(' '), PLACE(w), 'AI로 만든', '무료 웹', '오호플'].filter(Boolean);
   const qa = [
     [`${w.name}은(는) 어떤 서비스인가요?`, w.desc],
@@ -130,7 +132,7 @@ const order = ['PLAY', 'USE', 'CREATE', 'LEARN', 'EXPLORE'];
 const listLd = {'@context':'https://schema.org','@graph':[{'@type':'CollectionPage','@id':BASE+'/works/','url':BASE+'/works/','name':'오호플 작품 전체 목록','inLanguage':'ko','isPartOf':{'@id':BASE+'/#website'}},
   {'@type':'ItemList','name':'오호플이 고른 AI 창작 작품','numberOfItems':works.length,'itemListElement':works.map((w,i)=>({'@type':'ListItem','position':i+1,'url':pageUrl(w),'name':w.name}))}]};
 fs.mkdirSync(path.join(ROOT, 'works'), {recursive:true});
-fs.writeFileSync(path.join(ROOT, 'works', 'index.html'), head('오호플 작품 전체 목록 — AI로 만든 게임·도구·웹서비스', `오호플이 직접 써 보고 고른 ${works.length}개 작품. 놀이, 도구, 만들기, 배우기, 탐험으로 나눠 봤어요. 모두 설치 없이 브라우저에서 바로.`, BASE+'/works/', BASE+'/og-image.png', listLd)
+fs.writeFileSync(path.join(ROOT, 'works', 'index.html'), head('AI로 만든 게임 모음 · 도구·웹서비스 전체 목록 | 오호플', `오호플이 직접 써 보고 고른 ${works.length}개 작품. 놀이, 도구, 만들기, 배우기, 탐험으로 나눠 봤어요. 모두 설치 없이 브라우저에서 바로.`, BASE+'/works/', BASE+'/og-image.png', listLd)
   + `<h1>작품 전체 목록</h1><p class="lead">오호플이 직접 써 보고 고른 ${works.length}개 작품이에요. 모두 설치 없이 브라우저에서 바로 열 수 있어요.</p><p class="crumb">${today} 업데이트</p>`
   + order.map(k => { const L = works.filter(w => w.type === k); return L.length ? `<h2 id="${SLUG[k]}"><a href="/works/${SLUG[k]}/">${D.TYPES[k].ko}</a> <small>${L.length}개 · <a href="/works/${SLUG[k]}/">모아 보기</a></small></h2><div class="grid">${L.map(card).join('')}</div>` : ''; }).join('') + (past.length ? `<h2>지난 가게</h2><p>마을에서 문을 닫은 가게예요. 원본이 바뀌거나 사라지면 이곳으로 옮겨요.</p><ul>${past.map(w=>`<li><a href="/w/${w.id}/">${esc(w.name)}</a> — ${kdate(w.past)} 문 닫음</li>`).join('')}</ul>` : '') + foot);
 

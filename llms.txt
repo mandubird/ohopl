@@ -27,6 +27,7 @@
 - [새해에 할 것: 무료 운세, 한 해 돌아보기, 마음 비우기](https://ohopl.com/season/new-year/): 새해에 무료 사주 운세를 보고, 묵은 고민을 태우고, 새해 기도제목을 정하는 웹사이트를 모았어요. 설치 없이 바로.
 
 ## 발견 노트
+- [핸드드립 커피 내리는 법, 웹에서 먼저 연습하기: 겨울 홈카페 취미](https://ohopl.com/posts/hand-drip-coffee-practice-online/): 원두 계량부터 분쇄, 물 온도, 뜸 들이기, 물줄기까지 직접 조작해 핸드드립 한 잔을 내려 보는 무료 웹 체험과, 낯선 취미를 배울 곳을 찾는 사이트를 소개해요.
 - [콘티 그리기 사이트와 발표자료 정리 도구: 연말 영상·발표 준비](https://ohopl.com/posts/storyboard-maker-presentation-tools/): 3D로 구도를 잡으면 AI가 콘티 그림을 그려 주는 도구, 슬라이드 템플릿 관리 도구, 문서를 웹 브로슈어로 바꾸는 도구를 정리했어요.
 - [직장인 공감 웹게임: 연말 야근 끝나고 웃고 자는 사이트](https://ohopl.com/posts/office-worker-relatable-web-games/): 원장님 몰래 사고 치기, 시세 보며 절 대결, hwpx로 들리는 법당까지 직장인이라면 웃음이 나오는 공감 웹게임과 사이트를 골랐어요.
 - [음악 몰라도 되는 작곡 사이트: 줄 긋고 손 흔들어 멜로디 만들기](https://ohopl.com/posts/make-music-online-no-skill/): 선을 그으면 공이 튕기며 멜로디가 되고, 웹캠 앞에서 손을 움직이면 화음이 연주되는 무료 음악 만들기 사이트를 모았어요.

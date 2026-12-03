@@ -10,7 +10,6 @@ import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'
 import { POSTS } from '../content/posts.mjs';
 import { SEASONS, CATEGORY_PAGES } from '../content/seasons.mjs';
 import { MONTHLY } from '../content/monthly.mjs';
-import { PLAYS, YT_CHANNEL } from '../content/plays.mjs';
 import { GUIDES } from '../content/guides.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const BASE = (process.argv[2] || process.env.SITE_URL || 'https://ohopl.com').replace(/\/$/, '');
@@ -28,12 +27,13 @@ const PLACE = w => w.place && D.PLACES[w.place] ? `${D.PLACES[w.place].area || '
 const REVIEWS = {};
 {
   const SBU = 'https://qvfhqesqjymofstbfkfu.supabase.co/rest/v1/rpc/', SBK = 'sb_publishable_-VQtmA76QQk70fU5pF5Jvg_uv5yhFJO';
-  const call = async (fn, body) => { const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 6000);
+  const call = async (fn, body) => { const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 4000);
     try { const r = await fetch(SBU + fn, {method:'POST', headers:{apikey:SBK, Authorization:'Bearer '+SBK, 'Content-Type':'application/json'}, body:JSON.stringify(body), signal:ac.signal}); return r.ok ? await r.json() : null; } catch (e) { return null; } finally { clearTimeout(t); } };
   try {
     const counts = await call('ohopl_comment_counts', {});
     const ids = (Array.isArray(counts) ? counts : []).filter(c => (c.n || c.count || c.cnt || 0) > 0).map(c => c.work_id || c.w || c.id).filter(Boolean).slice(0, 60);
-    for (const id of ids) { const rows = await call('ohopl_comments_for', {w:id}); if (Array.isArray(rows) && rows.length) REVIEWS[id] = rows.slice(0, 5); }
+    const until = Date.now() + 20000; // 전체 20초 넘으면 그만 (빌드가 늘어지지 않게)
+    for (const id of ids) { if (Date.now() > until) break; const rows = await call('ohopl_comments_for', {w:id}); if (Array.isArray(rows) && rows.length) REVIEWS[id] = rows.slice(0, 5); }
   } catch (e) {}
 }
 const reviewText = r => String(r.body || r.text || r.comment || r.content || '').trim().slice(0, 300);
@@ -101,7 +101,7 @@ for (const w of works) {
   const T = D.TYPES[w.type], url = pageUrl(w), img = thumb(w) || `${BASE}/og-image.png`;
   const title = `${w.name} — ${T.ko} | 오호플`;
   const desc0 = `${w.desc} ${w.note ? '(' + w.note + ')' : ''}`.trim();
-  const desc = (desc0.length < 90 ? desc0 + ' 설치 없이 브라우저에서 바로 해 보는 작품을 오호플이 직접 써 보고 골라 소개해요.' : desc0).slice(0, 155);
+  const desc = desc0.slice(0, 155);
   const kw = [w.name, T.ko, ...(T.kw || '').split(' '), PLACE(w), 'AI로 만든', '무료 웹', '오호플'].filter(Boolean);
   const qa = [
     [`${w.name}은(는) 어떤 서비스인가요?`, w.desc],
@@ -112,8 +112,7 @@ for (const w of works) {
     {'@type':'WebApplication','@id':url+'#app','name':w.name,'url':w.url,'description':w.desc,'applicationCategory':APPCAT[w.type],'operatingSystem':'웹 브라우저','inLanguage':'ko','keywords':kw.join(', '),...(thumb(w)?{'image':thumb(w),'screenshot':thumb(w)}:{})},
     {'@type':'WebPage','@id':url,'url':url,'name':title,'description':desc,'inLanguage':'ko','isPartOf':{'@id':BASE+'/#website'},'about':{'@id':url+'#app'},'dateModified':today,...(thumb(w)?{'primaryImageOfPage':thumb(w)}:{})},
     {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'오호플','item':BASE+'/'},{'@type':'ListItem','position':2,'name':'작품 목록','item':BASE+'/works/'},{'@type':'ListItem','position':3,'name':T.ko,'item':`${BASE}/works/${SLUG[w.type]}/`},{'@type':'ListItem','position':4,'name':w.name,'item':url}]},
-    {'@type':'FAQPage','mainEntity':qa.map(([q,a])=>({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}}))},
-    ...((PLAYS[w.id]?.videos) || []).map(v => ({'@type':'VideoObject','name':`${v.title} | 오호아재 ${w.name}`,'description':v.line,'thumbnailUrl':`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,'uploadDate':v.date+'T12:00:00+09:00','contentUrl':`https://www.youtube.com/shorts/${v.id}`,'embedUrl':`https://www.youtube.com/embed/${v.id}`,'publisher':{'@id':BASE+'/#org'}}))]};
+    {'@type':'FAQPage','mainEntity':qa.map(([q,a])=>({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}}))}]};
   const related = works.filter(x => x.type === w.type && x.id !== w.id).slice(0, 6);
   const body = `<p class="crumb"><a href="/">오호플</a> › <a href="/works/">작품 목록</a> › <a href="/works/${SLUG[w.type]}/">${T.ko}</a></p>
 <h1>${esc(w.name)}</h1><div class="chips"><span class="chip">${T.ko}</span><span class="chip">${esc(PLACE(w))}</span>${w.featured ? '<span class="chip">이번 주 광장</span>' : ''}</div>
@@ -121,7 +120,6 @@ ${thumb(w) ? `<img class="shot" src="${thumb(w)}" alt="오호플이 고른 ${esc
 <p class="lead">${esc(w.desc)}</p>
 <div class="btns"><a class="btn" href="${esc(w.url)}" rel="noopener" target="_blank">${esc(w.name)} 열기 ↗</a><a class="btn ghost" href="/#w-${w.id}">3D 마을에서 보기</a></div>
 <h2>한눈에 보기</h2><dl><dt>종류</dt><dd>${T.ko}</dd><dt>마을 위치</dt><dd>${esc(PLACE(w))}</dd><dt>주소</dt><dd>${esc(hostOf(w.url))}</dd>${w.share ? `<dt>오호플 추천</dt><dd>${esc(w.share)}</dd>` : ''}${w.note ? `<dt>알아둘 점</dt><dd>${esc(w.note)}</dd>` : ''}</dl>
-${PLAYS[w.id] ? `<h2>오호아재가 직접 해 봤어요</h2><p>${esc(PLAYS[w.id].summary)}</p><div class="plays">${PLAYS[w.id].videos.map(v => `<a class="play" href="https://www.youtube.com/shorts/${v.id}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="오호아재 ${esc(w.name)} 플레이 영상: ${esc(v.title)}" loading="lazy" width="480" height="360"><b>${esc(v.title)}</b><span>${esc(v.line)}</span></a>`).join('')}</div>${PLAYS[w.id].tips && PLAYS[w.id].tips.length ? `<h3>해 보고 나서 드리는 팁</h3><ul>${PLAYS[w.id].tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<p><a href="${YT_CHANNEL}" target="_blank" rel="noopener">오호아재 유튜브에서 더 보기 ↗</a></p>` : ''}
 ${(REVIEWS[w.id] || []).filter(reviewText).length ? `<h2>오호플 방문자 후기</h2>${REVIEWS[w.id].filter(reviewText).map(r => `<div class="review"><p>${esc(reviewText(r))}</p>${r.nickname ? `<small>${esc(String(r.nickname).slice(0, 20))} · </small>` : ''}${r.created_at ? `<small>${esc(String(r.created_at).slice(0, 10))}</small>` : ''}</div>`).join('')}<p><a href="/#w-${w.id}">3D 마을에서 후기 남기기</a></p>` : ''}
 <h2>자주 묻는 질문</h2><div class="faq">${qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 ${postsFor(w.id).length ? `<h2>이 작품이 소개된 글</h2><ul>${postsFor(w.id).map(p => `<li><a href="/posts/${p.slug}/">${esc(p.title)}</a></li>`).join('')}</ul>` : ''}

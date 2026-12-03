@@ -6,8 +6,7 @@ export const POSTS = [
  {
   "slug": "sajang-survival-three-stores",
   "date": "2026-12-03",
-  "approved": false,
-  "tag": "놀이",
+    "tag": "놀이",
   "cover": "/img/posts/sajang-gogi-diary.webp",
   "title": "가게를 세 번 차려 보고 알게 된 것 — '사장으로 살아남기' 직접 해 본 기록",
   "desc": "자영업 시뮬레이션 웹게임 '사장으로 살아남기'로 한우 고깃집, 횟집, 공부방을 차례로 열어 봤어요. 실제 창업 생존율 숫자와 게임 속 사건으로 배운 장사의 현실을 정리했어요.",

@@ -41,7 +41,8 @@ const works = [...D.WORKS, ...D.HIDDEN_WORKS, ...D.FAITH_WORKS, ...D.TOOL_WORKS,
 const thumb = w => D.THUMBS.includes(w.id) ? `${BASE}/thumbs/${w.id}.webp` : null;
 const pageUrl = w => `${BASE}/w/${w.id}/`;
 const byIdW = Object.fromEntries(works.map(w => [w.id, w]));
-const posts = POSTS.filter(p => p.date <= today).sort((a, b) => b.date.localeCompare(a.date));
+// 공개 조건: 날짜가 됐고, 만두가 읽고 승인한 글(approved:false 인 글은 승인 전까지 공개 안 함)
+const posts = POSTS.filter(p => p.date <= today && p.approved !== false).sort((a, b) => b.date.localeCompare(a.date));
 const postUrl = p => `${BASE}/posts/${p.slug}/`;
 const postsFor = id => posts.filter(p => (p.sections || []).some(s => (s.picks || []).some(([pid]) => pid === id)));
 const kdate = d => { const [y, m, dd] = d.split('-').map(Number); return `${y}년 ${m}월 ${dd}일`; };
@@ -499,3 +500,15 @@ for (const [dir, name] of [['works','작품 전체'],['posts','발견 노트'],[
   idx = idx.replace(/<body>\n?/, m => m + list);
   fs.writeFileSync(path.join(ROOT,'index.html'), idx);
 }
+
+// 애드센스 정책: 탐색용 화면·안내 화면에는 광고 코드를 두지 않아요 (목록·분류·개인정보처리방침).
+// 글이 있는 페이지(발견 노트 글, 가이드 글, 이달의 오호플 각 호, 작품 소개, 오호플이란, 계절 추천)에만 남겨요.
+{
+  const ADS_RE = /<script async src="https:\/\/pagead2\.googlesyndication\.com[^>]*><\/script>\n?/g;
+  const NAV = ['works/index.html', 'posts/index.html', 'guide/index.html', 'monthly/index.html', 'privacy/index.html', 'about/policy/index.html'];
+  for (const d of fs.readdirSync(path.join(ROOT, 'works'), {withFileTypes:true})) if (d.isDirectory()) NAV.push(`works/${d.name}/index.html`);
+  let n = 0;
+  for (const f of NAV) { const fp = path.join(ROOT, f); if (!fs.existsSync(fp)) continue; const h = fs.readFileSync(fp, 'utf8'); const h2 = h.replace(ADS_RE, ''); if (h2 !== h) { fs.writeFileSync(fp, h2); n++; } }
+  console.log('ad code removed from nav pages:', n);
+}
+

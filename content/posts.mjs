@@ -1,5 +1,6 @@
 // 오호플 발견 노트 (블로그) 데이터
-// date가 오늘(한국 시간) 이전인 글만 공개돼요. 미리 써 두면 그날 자동으로 올라가요.
+// date가 오늘(한국 시간) 이전이고 approved 가 false 가 아닌 글만 공개돼요.
+// 정기 작업이 새로 쓴 글은 approved:false 로 들어가고, 만두가 읽고 승인하면 approved:false 를 지워서 공개해요.
 // picks: [작품 id, 오호플 한 줄] — 작품 소개·이미지·링크는 작품 데이터에서 자동으로 채워요.
 export const POSTS = [
  {
@@ -1486,7 +1487,8 @@ export const POSTS = [
     "혼자서도 할 수 있나요?",
     "한잔해는 혼자도 여럿이도 되고 공개방에 합석할 수도 있어요. 눈싸움은 혼자 연습하거나 모르는 사람과 매칭할 수 있어요."
    ]
-  ]
+  ],
+  "approved": false
  },
  {
   "slug": "calm-idle-web-games-winter-night",
@@ -1547,7 +1549,8 @@ export const POSTS = [
     "휴대폰에서도 되나요?",
     "사이노카와라는 PC와 휴대폰 모두 되고 진행이 브라우저에 저장돼요. 복원가는 휴대폰 세로 화면에서 한 손으로 해요."
    ]
-  ]
+  ],
+  "approved": false
  },
  {
   "slug": "christmas-digital-gift-make-online",
@@ -1613,7 +1616,8 @@ export const POSTS = [
     "어떻게 조작하나요?",
     "Cybernetic은 방향키·엔터·스페이스와 마우스로 조작해요. Plinkwell은 세로 화면으로 휴대폰·PC 브라우저에서 돼요."
    ]
-  ]
+  ],
+  "approved": false
  },
  {
   "slug": "new-year-wish-tree-online",
@@ -1683,7 +1687,8 @@ export const POSTS = [
     "불구덩이에 던진 고민은 남나요?",
     "저장되지 않아요."
    ]
-  ]
+  ],
+  "approved": false
  },
  {
   "slug": "merge-puzzle-game-like-suika",
@@ -1748,7 +1753,8 @@ export const POSTS = [
     "매일 새 판이 있나요?",
     "달항아리 도깨비는 일일 도전이, 후르츠.zip은 매일 바뀌는 오늘의 판이 있어요."
    ]
-  ]
+  ],
+  "approved": false
  },
  {
   "slug": "online-dice-roller-photo-jigsaw",
@@ -1818,7 +1824,8 @@ export const POSTS = [
     "퍼즐에 넣은 사진이 어딘가에 올라가나요?",
     "리틀 퍼즐 메이커는 사진을 브라우저 안에서만 쓰고 서버로 올리지 않는다고 밝히고 있어요."
    ]
-  ]
+  ],
+  "approved": false
  },
  {
   "slug": "jlpt-kanji-study-game-japanese",
@@ -1883,7 +1890,8 @@ export const POSTS = [
     "휴대폰에서도 되나요?",
     "세 작품 모두 휴대폰에서 할 수 있어요. 무로마치 순발력 두루마리는 탭으로 조작해요."
    ]
-  ]
+  ],
+  "approved": false
  },
  {
   "slug": "introduce-korea-to-foreign-friends-sites",
@@ -1957,7 +1965,8 @@ export const POSTS = [
     "무료인가요?",
     "대박지도와 몽돌런은 무료이고 로그인 없이 할 수 있어요."
    ]
-  ]
+  ],
+  "approved": false
  },
  {
   "slug": "zoning-out-sound-interactive-sites",
@@ -2018,7 +2027,8 @@ export const POSTS = [
     "휴대폰에서도 되나요?",
     "둘 다 휴대폰에서 돼요. 파문은 세로 화면에선 수조가 돌아가요. 신필드의 카메라 사용은 선택이에요."
    ]
-  ]
+  ],
+  "approved": false
  },
  {
   "slug": "taste-test-with-friends-year-end",
@@ -2092,7 +2102,8 @@ export const POSTS = [
     "한국어로 되나요?",
     "스키바레는 한국어를 지원하고 일본어·영어도 있어요. 휴대폰에서 스와이프로 해요."
    ]
-  ]
+  ],
+  "approved": false
  },
  {
   "slug": "one-minute-short-web-games-break",
@@ -2166,6 +2177,7 @@ export const POSTS = [
     "무료인가요?",
     "한 붓 침묵과 진세이는 무료이고 로그인 없이 할 수 있어요."
    ]
-  ]
+  ],
+  "approved": false
  }
 ];

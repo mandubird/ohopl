@@ -1,5 +1,37 @@
 {
   "buildCommand": "node tools/build-seo.mjs",
   "outputDirectory": ".",
-  "installCommand": "echo skip"
+  "installCommand": "echo skip",
+  "redirects": [
+    {
+      "source": "/posts/travel-packing-checklist/",
+      "destination": "/w/triplist/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/what-to-cook-with-fridge/",
+      "destination": "/w/fridge/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/check-used-laptop-monitor/",
+      "destination": "/w/devicecheck/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/travel-packing-checklist",
+      "destination": "/w/triplist/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/what-to-cook-with-fridge",
+      "destination": "/w/fridge/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/check-used-laptop-monitor",
+      "destination": "/w/devicecheck/",
+      "permanent": true
+    }
+  ]
 }

@@ -10,6 +10,7 @@ import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'
 import { POSTS } from '../content/posts.mjs';
 import { SEASONS, CATEGORY_PAGES } from '../content/seasons.mjs';
 import { MONTHLY } from '../content/monthly.mjs';
+import { PLAYS, YT_CHANNEL } from '../content/plays.mjs';
 import { GUIDES } from '../content/guides.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const BASE = (process.argv[2] || process.env.SITE_URL || 'https://ohopl.com').replace(/\/$/, '');
@@ -23,6 +24,19 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 const SLUG = {PLAY:'play', USE:'tools', CREATE:'create', LEARN:'learn', EXPLORE:'explore'};
 const APPCAT = {PLAY:'GameApplication', USE:'UtilitiesApplication', CREATE:'DesignApplication', LEARN:'EducationalApplication', EXPLORE:'EntertainmentApplication'};
 const PLACE = w => w.place && D.PLACES[w.place] ? `${D.PLACES[w.place].area || '도구 섬'} · ${D.PLACES[w.place].name}` : ({'광장':'분수 광장','큰길':'큰길','골목':'골목','숨은 곳':'마을 숨은 곳','도구 섬':'도구 섬','큰길 끝':'큰길 끝'}[w.zone] || w.zone);
+// 오호플에서 방문자가 남긴 후기 (빌드할 때 Supabase 공개 RPC로 가져옴. 못 가져오면 조용히 건너뜀)
+const REVIEWS = {};
+{
+  const SBU = 'https://qvfhqesqjymofstbfkfu.supabase.co/rest/v1/rpc/', SBK = 'sb_publishable_-VQtmA76QQk70fU5pF5Jvg_uv5yhFJO';
+  const call = async (fn, body) => { const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 6000);
+    try { const r = await fetch(SBU + fn, {method:'POST', headers:{apikey:SBK, Authorization:'Bearer '+SBK, 'Content-Type':'application/json'}, body:JSON.stringify(body), signal:ac.signal}); return r.ok ? await r.json() : null; } catch (e) { return null; } finally { clearTimeout(t); } };
+  try {
+    const counts = await call('ohopl_comment_counts', {});
+    const ids = (Array.isArray(counts) ? counts : []).filter(c => (c.n || c.count || c.cnt || 0) > 0).map(c => c.work_id || c.w || c.id).filter(Boolean).slice(0, 60);
+    for (const id of ids) { const rows = await call('ohopl_comments_for', {w:id}); if (Array.isArray(rows) && rows.length) REVIEWS[id] = rows.slice(0, 5); }
+  } catch (e) {}
+}
+const reviewText = r => String(r.body || r.text || r.comment || r.content || '').trim().slice(0, 300);
 const works = [...D.WORKS, ...D.HIDDEN_WORKS, ...D.FAITH_WORKS, ...D.TOOL_WORKS, D.GALLERY].filter(w => !w.vacant && !w.soon && w.url);
 const thumb = w => D.THUMBS.includes(w.id) ? `${BASE}/thumbs/${w.id}.webp` : null;
 const pageUrl = w => `${BASE}/w/${w.id}/`;
@@ -52,6 +66,7 @@ a{color:inherit}.wrap{max-width:860px;margin:0 auto;padding:20px max(16px,env(sa
 h1{font-family:'Jua',system-ui;font-weight:400;font-size:clamp(30px,6vw,44px);line-height:1.2;margin:6px 0 10px;text-wrap:balance}
 h2{font-family:'Jua',system-ui;font-weight:400;font-size:24px;margin:34px 0 10px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--card);border:1px solid var(--line)}
+.plays{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}.play{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none}.play img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:var(--line)}.play b{display:block;padding:8px 10px 2px;font-size:14px}.play span{display:block;padding:0 10px 10px;font-size:13px;opacity:.8;line-height:1.45}.review{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}.review small{opacity:.65}
 .shot{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;border:1px solid var(--line);background:var(--card);margin:18px 0}
 .lead{font-size:18px}.btns{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .btn{display:inline-block;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;background:var(--accent);color:#fff}.btn.ghost{background:var(--card);color:var(--fg);border:1px solid var(--line)}
@@ -97,7 +112,8 @@ for (const w of works) {
     {'@type':'WebApplication','@id':url+'#app','name':w.name,'url':w.url,'description':w.desc,'applicationCategory':APPCAT[w.type],'operatingSystem':'웹 브라우저','inLanguage':'ko','keywords':kw.join(', '),...(thumb(w)?{'image':thumb(w),'screenshot':thumb(w)}:{})},
     {'@type':'WebPage','@id':url,'url':url,'name':title,'description':desc,'inLanguage':'ko','isPartOf':{'@id':BASE+'/#website'},'about':{'@id':url+'#app'},'dateModified':today,...(thumb(w)?{'primaryImageOfPage':thumb(w)}:{})},
     {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'오호플','item':BASE+'/'},{'@type':'ListItem','position':2,'name':'작품 목록','item':BASE+'/works/'},{'@type':'ListItem','position':3,'name':T.ko,'item':`${BASE}/works/${SLUG[w.type]}/`},{'@type':'ListItem','position':4,'name':w.name,'item':url}]},
-    {'@type':'FAQPage','mainEntity':qa.map(([q,a])=>({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}}))}]};
+    {'@type':'FAQPage','mainEntity':qa.map(([q,a])=>({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}}))},
+    ...((PLAYS[w.id]?.videos) || []).map(v => ({'@type':'VideoObject','name':`${v.title} | 오호아재 ${w.name}`,'description':v.line,'thumbnailUrl':`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,'uploadDate':v.date+'T12:00:00+09:00','contentUrl':`https://www.youtube.com/shorts/${v.id}`,'embedUrl':`https://www.youtube.com/embed/${v.id}`,'publisher':{'@id':BASE+'/#org'}}))]};
   const related = works.filter(x => x.type === w.type && x.id !== w.id).slice(0, 6);
   const body = `<p class="crumb"><a href="/">오호플</a> › <a href="/works/">작품 목록</a> › <a href="/works/${SLUG[w.type]}/">${T.ko}</a></p>
 <h1>${esc(w.name)}</h1><div class="chips"><span class="chip">${T.ko}</span><span class="chip">${esc(PLACE(w))}</span>${w.featured ? '<span class="chip">이번 주 광장</span>' : ''}</div>
@@ -105,6 +121,8 @@ ${thumb(w) ? `<img class="shot" src="${thumb(w)}" alt="오호플이 고른 ${esc
 <p class="lead">${esc(w.desc)}</p>
 <div class="btns"><a class="btn" href="${esc(w.url)}" rel="noopener" target="_blank">${esc(w.name)} 열기 ↗</a><a class="btn ghost" href="/#w-${w.id}">3D 마을에서 보기</a></div>
 <h2>한눈에 보기</h2><dl><dt>종류</dt><dd>${T.ko}</dd><dt>마을 위치</dt><dd>${esc(PLACE(w))}</dd><dt>주소</dt><dd>${esc(hostOf(w.url))}</dd>${w.share ? `<dt>오호플 추천</dt><dd>${esc(w.share)}</dd>` : ''}${w.note ? `<dt>알아둘 점</dt><dd>${esc(w.note)}</dd>` : ''}</dl>
+${PLAYS[w.id] ? `<h2>오호아재가 직접 해 봤어요</h2><p>${esc(PLAYS[w.id].summary)}</p><div class="plays">${PLAYS[w.id].videos.map(v => `<a class="play" href="https://www.youtube.com/shorts/${v.id}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="오호아재 ${esc(w.name)} 플레이 영상: ${esc(v.title)}" loading="lazy" width="480" height="360"><b>${esc(v.title)}</b><span>${esc(v.line)}</span></a>`).join('')}</div>${PLAYS[w.id].tips && PLAYS[w.id].tips.length ? `<h3>해 보고 나서 드리는 팁</h3><ul>${PLAYS[w.id].tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<p><a href="${YT_CHANNEL}" target="_blank" rel="noopener">오호아재 유튜브에서 더 보기 ↗</a></p>` : ''}
+${(REVIEWS[w.id] || []).filter(reviewText).length ? `<h2>오호플 방문자 후기</h2>${REVIEWS[w.id].filter(reviewText).map(r => `<div class="review"><p>${esc(reviewText(r))}</p>${r.nickname ? `<small>${esc(String(r.nickname).slice(0, 20))} · </small>` : ''}${r.created_at ? `<small>${esc(String(r.created_at).slice(0, 10))}</small>` : ''}</div>`).join('')}<p><a href="/#w-${w.id}">3D 마을에서 후기 남기기</a></p>` : ''}
 <h2>자주 묻는 질문</h2><div class="faq">${qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 ${postsFor(w.id).length ? `<h2>이 작품이 소개된 글</h2><ul>${postsFor(w.id).map(p => `<li><a href="/posts/${p.slug}/">${esc(p.title)}</a></li>`).join('')}</ul>` : ''}
 ${related.length ? `<h2>비슷한 ${T.ko} 작품</h2><div class="grid">${related.map(card).join('')}</div>` : ''}`;

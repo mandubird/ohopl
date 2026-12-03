@@ -91,6 +91,7 @@ const head = (title, desc, url, img, ld) => `<!doctype html><html lang="ko"><hea
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
 <style>${CSS}</style></head><body><div class="wrap">
 <header class="top"><a class="logo" href="/">오호플<small>오늘의 호기심 플레이</small></a><nav class="btns" style="margin:0"><a class="btn ghost" href="/about/">소개</a><a class="btn ghost" href="/posts/">발견 노트</a><a class="btn ghost" href="/works/">작품 전체</a></nav></header>`;
+const TRUST_LINE = `<p class="note">오호플이 작품을 고르고 소개하는 기준은 <a href="/about/policy/">큐레이션 원칙</a>에 적어 두었어요.</p>`;
 const TRUST = `<div class="trust"><div><b>직접 해 보고 골라요</b><p>운영자가 작품을 직접 열어 보고, 해 볼 만한 것만 소개해요.</p></div><div><b>휴대폰에서 되는지 확인해요</b><p>설치 없이 브라우저에서 열리는지, 휴대폰에서도 되는지 보고 알아둘 점에 적어요.</p></div><div><b>제작자가 원하면 바로 내려요</b><p>소개된 작품은 각 제작자가 운영해요. 내려 달라고 하면 바로 내려요.</p></div></div>`;
 const foot = `<footer><nav class="fhub"><div><b>분류</b><a href="/works/play/">놀이(웹게임)</a><a href="/works/tools/">도구</a><a href="/works/create/">만들기</a><a href="/works/learn/">배우기</a><a href="/works/explore/">탐험</a><a href="/works/">작품 전체</a></div><div><b>시즌</b><a href="/season/christmas/">크리스마스에 할 것</a><a href="/season/winter-break/">겨울방학에 할 것</a><a href="/season/new-year/">새해에 할 것</a></div><div><b>읽을거리</b><a href="/guide/">가이드</a><a href="/posts/">발견 노트</a><a href="/monthly/">이달의 오호플</a><a href="/gallery/">동물 미술관</a></div><div><b>오호플</b><a href="/about/">오호플이란?</a><a href="/about/policy/">큐레이션 원칙</a><a href="/privacy/">개인정보처리방침</a><a href="/">3D 마을 들어가기</a><a href="https://www.youtube.com/channel/UCvJzrFknk4V-WiTaJlCkZTQ" rel="me noopener">유튜브 오호아재</a><a href="https://blog.naver.com/mandubird/224482662045" rel="me noopener">네이버 블로그</a></div></nav><p>오호플은 AI로 만든 게임·도구·웹서비스를 직접 써 보고 골라 소개하는 3D 창작 마을이에요. 소개된 작품은 각 제작자가 운영하며, 제작자가 원하지 않으면 바로 내려요.</p><p>문의·작품 소개 신청 eunhaebleu@naver.com · © 2026 오호플</p></footer></div></body></html>`;
 const card = w => { const T = D.TYPES[w.type], t = thumb(w);
@@ -111,9 +112,11 @@ for (const w of works) {
   const ld = {'@context':'https://schema.org','@graph':[
     {'@type':'WebApplication','@id':url+'#app','name':w.name,'url':w.url,'description':w.desc,'applicationCategory':APPCAT[w.type],'operatingSystem':'웹 브라우저','inLanguage':'ko','keywords':kw.join(', '),...(thumb(w)?{'image':thumb(w),'screenshot':thumb(w)}:{})},
     {'@type':'WebPage','@id':url,'url':url,'name':title,'description':desc,'inLanguage':'ko','isPartOf':{'@id':BASE+'/#website'},'about':{'@id':url+'#app'},'dateModified':today,...(thumb(w)?{'primaryImageOfPage':thumb(w)}:{})},
-    {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'오호플','item':BASE+'/'},{'@type':'ListItem','position':2,'name':'작품 목록','item':BASE+'/works/'},{'@type':'ListItem','position':3,'name':T.ko,'item':`${BASE}/works/${SLUG[w.type]}/`},{'@type':'ListItem','position':4,'name':w.name,'item':url}]},
-    {'@type':'FAQPage','mainEntity':qa.map(([q,a])=>({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}}))}]};
-  const related = works.filter(x => x.type === w.type && x.id !== w.id).slice(0, 6);
+    {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'오호플','item':BASE+'/'},{'@type':'ListItem','position':2,'name':'작품 목록','item':BASE+'/works/'},{'@type':'ListItem','position':3,'name':T.ko,'item':`${BASE}/works/${SLUG[w.type]}/`},{'@type':'ListItem','position':4,'name':w.name,'item':url}]}]};
+  // 비슷한 작품: 페이지마다 다른 6개가 나오게 (작품 id로 정한 순서, 같은 장소 작품을 먼저)
+  const hsh = t => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const related = works.filter(x => x.type === w.type && x.id !== w.id)
+    .map(x => ({x, k: (PLACE(x) === PLACE(w) ? 0 : 1) * 1e10 + hsh(w.id + x.id)})).sort((a, b) => a.k - b.k).slice(0, 6).map(o => o.x);
   const body = `<p class="crumb"><a href="/">오호플</a> › <a href="/works/">작품 목록</a> › <a href="/works/${SLUG[w.type]}/">${T.ko}</a></p>
 <h1>${esc(w.name)}</h1><div class="chips"><span class="chip">${T.ko}</span><span class="chip">${esc(PLACE(w))}</span>${w.featured ? '<span class="chip">이번 주 광장</span>' : ''}</div>
 ${thumb(w) ? `<img class="shot" src="${thumb(w)}" alt="오호플이 고른 ${esc(w.name)} 첫 화면: ${esc(w.desc.slice(0, 60))}" width="640" height="480">` : ''}
@@ -121,11 +124,10 @@ ${thumb(w) ? `<img class="shot" src="${thumb(w)}" alt="오호플이 고른 ${esc
 <div class="btns"><a class="btn" href="${esc(w.url)}" rel="noopener" target="_blank">${esc(w.name)} 열기 ↗</a><a class="btn ghost" href="/#w-${w.id}">3D 마을에서 보기</a></div>
 <h2>한눈에 보기</h2><dl><dt>종류</dt><dd>${T.ko}</dd><dt>마을 위치</dt><dd>${esc(PLACE(w))}</dd><dt>주소</dt><dd>${esc(hostOf(w.url))}</dd>${w.share ? `<dt>오호플 추천</dt><dd>${esc(w.share)}</dd>` : ''}${w.note ? `<dt>알아둘 점</dt><dd>${esc(w.note)}</dd>` : ''}</dl>
 ${(REVIEWS[w.id] || []).filter(reviewText).length ? `<h2>오호플 방문자 후기</h2>${REVIEWS[w.id].filter(reviewText).map(r => `<div class="review"><p>${esc(reviewText(r))}</p>${r.nickname ? `<small>${esc(String(r.nickname).slice(0, 20))} · </small>` : ''}${r.created_at ? `<small>${esc(String(r.created_at).slice(0, 10))}</small>` : ''}</div>`).join('')}<p><a href="/#w-${w.id}">3D 마을에서 후기 남기기</a></p>` : ''}
-<h2>자주 묻는 질문</h2><div class="faq">${qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 ${postsFor(w.id).length ? `<h2>이 작품이 소개된 글</h2><ul>${postsFor(w.id).map(p => `<li><a href="/posts/${p.slug}/">${esc(p.title)}</a></li>`).join('')}</ul>` : ''}
 ${related.length ? `<h2>비슷한 ${T.ko} 작품</h2><div class="grid">${related.map(card).join('')}</div>` : ''}`;
   fs.mkdirSync(path.join(ROOT, 'w', w.id), {recursive:true});
-  fs.writeFileSync(path.join(ROOT, 'w', w.id, 'index.html'), head(title, desc, url, img, ld) + body + TRUST + foot);
+  fs.writeFileSync(path.join(ROOT, 'w', w.id, 'index.html'), head(title, desc, url, img, ld) + body + TRUST_LINE + foot);
 }
 
 

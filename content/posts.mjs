@@ -5,8 +5,7 @@
 export const POSTS = [
  {
   "slug": "office-worker-games-heok-dental",
-  "date": "2026-12-03",
-  "approved": false,
+  "date": "2026-12-10",
   "tag": "놀이",
   "cover": "/img/posts/heok-room.webp",
   "title": "화상회의 30초 전, 팀장님 등 뒤의 쇼핑 — 직장인이 웃다가 찔리는 웹게임 '헉'과 '원장님께는 죄송하지만'",
@@ -168,8 +167,7 @@ export const POSTS = [
  },
  {
   "slug": "chosen-wizard-three-lives",
-  "date": "2026-12-03",
-  "approved": false,
+  "date": "2026-12-10",
   "tag": "놀이",
   "cover": "/img/posts/wizard-nova.webp",
   "title": "감자밭 농부의 아들에서 별빛 항로까지 — '선택받은 마법사'로 세 번 태어나 본 기록",
@@ -340,8 +338,7 @@ export const POSTS = [
  },
  {
   "slug": "eightbil-life-97-years",
-  "date": "2026-12-03",
-  "approved": false,
+  "date": "2026-12-10",
   "tag": "놀이",
   "cover": "/img/posts/eightbil-epitaph.webp",
   "title": "독일 소년으로 태어나 97살까지 살아 봤다 — 인생 시뮬레이션 '80억 분의 1' 플레이 기록",

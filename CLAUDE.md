@@ -12,6 +12,8 @@
 - `scout/`, `CLAUDE.md`, `DEVLOG.md`는 `.vercelignore`로 배포에서 빠져 있다.
 
 ## 큐레이션 기준
+- **발굴·검토는 `scout/PLAYBOOK.md` 순서대로.** (어디서 찾나, 10~15분 테스트 순서, 10점 채점, 떨어뜨리는 신호, 주간·월간 주기)
+- **후보는 떨어진 것까지 전부 `scout/candidates.csv`에 한 줄씩.** 같은 작품은 새 줄 말고 기존 줄을 고친다. 다른 AI(ChatGPT 등) 추천도 발견처에 적고 직접 해 본 뒤 판정.
 - 핵심 가치와 4기준: `scout/SPACE_RULES.md` ("한 번 보고 끝나는 장난감이 아니라 빠져들 만큼 깊은 것만 고른다 → 믿고 해도 된다").
 - 칸: 심심할 때 / 일할 때 / 배울 때 / 만들 때 / 같이 놀 때 / 쉴 때 + 시즌 섬.
 - 쇼츠는 첫 1초에 목표가 보이는 퍼즐·퀴즈·레벨 도전이 잘 된다(빔라인 48%, 국기 51%). 상황극·50초 넘는 영상은 약하다.
@@ -19,8 +21,9 @@
 ## 파일 지도
 - `index.html`: 작품 목록 `WORKS`, `HIDDEN_WORKS`, `FAITH_WORKS`, `TOOL_WORKS`, `YT_WORKS`와 3D 섬 전부.
 - `content/`: 글(posts, guides, monthly, seasons). `tools/build-seo.mjs`: SEO 빌드.
-- `scout/`: 발굴·점검 기록(배포 제외). 최신 큐레이션 제안: `scout/curation-2026-12-12.md`.
+- `scout/`: 발굴·점검 기록(배포 제외). 방법서 `scout/PLAYBOOK.md`, 후보 기록장 `scout/candidates.csv`(엑셀로 열림), 최신 큐레이션 제안 `scout/curation-2026-12-12.md`.
 
 ## 진행 상황
 - 2026-12-12: 섬 큐레이션 제안서 작성(브랜치 `curation/2026-12-12`). 칸별 대표작·픽·시즌 섬·쇼츠 문구·기존 87개 판정 포함. **만두 결정 대기** → 결정되면 index.html의 섬 구성에 반영.
+- 2026-12-12: 발굴 방법서(`scout/PLAYBOOK.md`)와 후보 기록장(`scout/candidates.csv`, 124줄: 기존 88 + 새 후보 8 + ChatGPT 추천·보류 37) 추가. ChatGPT 추천(11/22~24) 23개 재검토: 새로 건진 남김 후보 Mazehold·DigiBonk·Tango·何人何脚.
 - 다음 할 일 후보: 고장 작품 정리(프리즘·WAKATO·먹을지도), 이름·주소 고치기(틈새정원·가난한 박과장·마실·별별배움 홈 주소), 새 후보 폰 실기기 확인, 주 1회 발굴 루틴.

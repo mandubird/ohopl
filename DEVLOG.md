@@ -32,3 +32,8 @@
 - 만두가 미리보기를 보고 "저대로 반영하자" → `curation/2026-12-12`를 main에 그대로 합침(빨리 감기). 합치기 전 만두 크롬(Vercel 로그인)으로 미리보기 확인: 3D 마을·겨울 광장 포털, 큰길 보기의 '오늘 뭐 하지?' 칸 카드 7개, 새 작품 카드·'새로 들어옴' 배지, '마을에서 찾기'로 놀이 섬 탱고 가게까지 이동, 콘솔 경고 없음.
 - `scout/OHOAJAE_IDEAS.md` 추가: 오호아재 촬영 후보 표(첫 1초 훅, 쇼츠에 맞는 이유, 시리즈, 찍음 여부). `CLAUDE.md`, `scout/PLAYBOOK.md`(8장)에서 연결.
 
+### 2026-12-12 (5) 오호아재 5화 「심심할 때」 섬 정복 계획
+- 만두가 5화 계획에 👍: 섬 정복 시리즈 1편, 「심심할 때」 칸. Beamline(대표작, 힌트 없이 레벨 30) · Dragonsweeper(첫 플레이) · enclose.horse(오늘의 문제 한 번 제출). 주말 촬영.
+- 촬영 큐카드(Claude 아티팩트, 4화와 같은 형식): https://claude.ai/artifact/VcuuPPczfCG9bEeVRzbGBF
+- 세 게임을 직접 열어 규칙 확인 후 멘트 작성(내용은 `scout/OHOAJAE_IDEAS.md` '섬 정복 시리즈'). 작품 페이지 /w/beamline/, /w/dragonsweeper/, /w/enclose/ 실제 사이트에 있음 확인.
+- 사이트 코드(index.html)는 바꾸지 않음.

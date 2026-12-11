@@ -187,6 +187,13 @@ button{cursor:pointer}
 .chip{border:0;border-radius:999px;padding:9px 16px;background:var(--panel);font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.kans{margin:4px 0 18px}.kan-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.kan{background:var(--panel);border-radius:18px;padding:14px;display:grid;gap:9px;align-content:start;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.kan h4{margin:0;font-size:17px;display:flex;gap:8px;align-items:baseline}.kan h4 small{font-weight:400;font-size:12px;color:var(--muted)}
+.kan .rep{display:flex;gap:10px;align-items:center;border:0;border-radius:14px;padding:9px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);background:color-mix(in srgb,#ffc83d 18%,var(--panel))}
+.kan .rep .th{width:64px;height:64px;flex:none;border-radius:11px;object-fit:cover;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,#2b8fd6 16%,var(--panel))}
+.kan .rep b{display:block;font-size:15px}.kan .rep small{display:block;font-size:12px;color:var(--muted);margin-top:2px}.kan .rep i{font-style:normal;font-size:11px;font-weight:700;color:#e8433a}
+.kan .picks{display:flex;flex-wrap:wrap;gap:6px}.kan .pick{border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:999px;padding:5px 10px;background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.kan .pick.new{border-color:#e8433a}
 .moods{margin:4px 0 18px}.mood-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .mood{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;border-radius:16px;padding:12px 14px;background:var(--panel);color:var(--ink);cursor:pointer;font:inherit;box-shadow:0 2px 0 rgba(0,0,0,.06)}
 .mood:hover{transform:translateY(-1px)}.mood .me{font-size:22px}.mood b{font-weight:700;font-size:15px}.mood small{font-size:12px;opacity:.7}
@@ -444,12 +451,13 @@ button{cursor:pointer}
     </section>
     <h3 class="sec-title" id="ytTitle">▶ 오호아재가 해 본 게임 <small>유튜브에서 보고 왔다면 여기서 바로</small></h3>
     <div class="feat-row" id="ytRow"></div>
-    <section class="moods" id="moods" aria-label="이럴 때 오호플"><h3 class="sec-title">이럴 때 오호플 <small>지금 하고 싶은 걸 골라 보세요</small></h3><div class="mood-row" id="moodRow"></div></section>
+    <section class="kans" id="kans" aria-label="칸별 섬"><h3 class="sec-title">오늘 뭐 하지? <small>상황마다 오호플이 고른 대표작 하나와 더 해 볼 것</small></h3><div class="kan-row" id="kanRow"></div></section>
+    <section class="moods" id="moods" hidden aria-label="이럴 때 오호플"><h3 class="sec-title">이럴 때 오호플 <small>지금 하고 싶은 걸 골라 보세요</small></h3><div class="mood-row" id="moodRow"></div></section>
     <section class="island-intro" id="playIntro">
       <div><b>🎠 놀이 섬</b><p>새로 들어온 재밌는 놀이가 모이는 섬이에요. 서쪽 골목 끝 무지개 다리를 건너면 회전목마가 돌아요.</p></div>
       <button class="btn go" id="goPlay" type="button">놀이 섬으로 가기</button>
     </section>
-    <h3 class="sec-title" id="featTitle">이번 주 광장 <small>분수 앞자리를 차지한 작품</small></h3>
+    <h3 class="sec-title" id="featTitle">❄️ 겨울 시즌 광장 <small>성탄·연말·새해, 분수 앞 포털에 걸린 작품</small></h3>
     <div class="feat-row" id="feat"></div>
     <h3 class="sec-title" id="allTitle">모든 가게 <small id="countLabel"></small></h3>
     <div class="tiles" id="tiles"></div>
@@ -553,10 +561,10 @@ function withRef(url){
 }
 const WORKS = [
   // 분수 광장 포털 (이번 주 광장)
-  {id:'eightbil', name:'80억 분의 1', type:'PLAY', zone:'광장', featured:true, url:'https://1in8b.life', desc:'지구 80억 명 중 한 명으로 무작위로 태어나 실제 통계대로 한 사람의 일생을 살아봐요.', share:'끝나면 인생 기록 카드가 나와요', score:3, note:'15세 이상 권장'},
-  {id:'bogidadi', name:'보기다디 Bogidadi', type:'EXPLORE', zone:'광장', featured:true, url:'https://bibiman1.itch.io/bogidadi', desc:'텅 빈 하얀 공간에서 깨어난 보기 족의 키가 후지산 아래 얼어붙은 호수, 남극의 바나나 농장 같은 세계 조각을 걸어 다니는 짧은 픽셀 탐험 RPG.', share:'이상하고 예쁜 장면 캡처', score:3, note:'무료 · 로그인 없음 · 영어/일본어 · 휴대폰은 가로 화면 · 코드는 AI(Claude)로 만든 작품'},
+  {id:'eightbil', name:'80억 분의 1', type:'PLAY', zone:'큰길', url:'https://1in8b.life', desc:'지구 80억 명 중 한 명으로 무작위로 태어나 실제 통계대로 한 사람의 일생을 살아봐요.', share:'끝나면 인생 기록 카드가 나와요', score:3, note:'15세 이상 권장'},
+  {id:'bogidadi', name:'보기다디 Bogidadi', type:'EXPLORE', zone:'골목', side:'east', url:'https://bibiman1.itch.io/bogidadi', desc:'텅 빈 하얀 공간에서 깨어난 보기 족의 키가 후지산 아래 얼어붙은 호수, 남극의 바나나 농장 같은 세계 조각을 걸어 다니는 짧은 픽셀 탐험 RPG.', share:'이상하고 예쁜 장면 캡처', score:3, note:'무료 · 로그인 없음 · 영어/일본어 · 휴대폰은 가로 화면 · 코드는 AI(Claude)로 만든 작품'},
   {id:'mugunghwa', name:'무궁화 꽃이 피었습니다', type:'PLAY', zone:'놀이 섬', url:'https://mugunghwa.pages.dev', desc:'다 같이 하는 무궁화 꽃 게임. 술래가 돌아볼 때 움직이면 페인트를 뒤집어써요.', share:'걸리는 순간이 숏폼', score:3},
-  {id:'photobooth', name:'딸깍 포토부스', type:'CREATE', zone:'광장', featured:true, url:'https://www.switchclip.io/moments/play', desc:'사진 부스에 들어가 폰 카메라로 다른 사람과 같이 찍어요.', share:'결과물이 바로 피드용 사진', score:3, note:'카메라 권한 필요'},
+  {id:'photobooth', name:'딸깍 포토부스', type:'CREATE', zone:'골목', side:'west', url:'https://www.switchclip.io/moments/play', desc:'사진 부스에 들어가 폰 카메라로 다른 사람과 같이 찍어요.', share:'결과물이 바로 피드용 사진', score:3, note:'카메라 권한 필요'},
   // 광장 둘레
   {id:'kimbap', name:'온라인 김밥운동회', type:'PLAY', zone:'광장', url:'https://kimbap-undonghoe.seadr22.workers.dev', desc:'청군·백군으로 나뉘어 줄다리기와 달리기를 하고 돗자리에서 김밥을 먹어요.', share:'단톡방에 링크 던지기 좋음', score:2},
   {id:'rocky', name:'로키사주 달빛 마을', type:'PLAY', zone:'광장', url:'https://www.rockysaju.com', desc:'생일을 넣으면 사주 캐릭터가 되어 마을을 걷고 무료 운세와 궁합을 봐요.', share:'궁합 결과 캡처, 커플 콘텐츠', score:3},
@@ -592,7 +600,6 @@ const WORKS = [
   {id:'moonjar', name:'달항아리 도깨비 Moon Jar Dokkaebi', type:'PLAY', zone:'놀이 섬', url:'https://yiskr.itch.io/moon-jar-dokkaebi', desc:'같은 것끼리 합치는 익숙한 규칙에 도깨비와 달항아리라는 한국 이야기를 입혔어요. 도깨비불이 커져 아기 용이 되는 11단계 도감을 채우는 재미가 있어서, 수박게임을 좋아했다면 바로 손에 익어요.', share:'도깨비 도감과 순위 캡처', score:2, note:'무료 · 로그인 없음 · 한국어·영어 · 세로 화면 · 마우스·터치 · 일일 도전과 순위 · 아이폰 사파리는 기기에 따라 소리·성능 차이 · 그림·소리·코드에 생성형 AI 사용'},
   {id:'puzzlemaker', name:'리틀 퍼즐 메이커 Little Puzzle Maker', type:'PLAY', zone:'놀이 섬', url:'https://dongniao.itch.io/little-puzzle-maker', desc:'수채화 그림 43장을 맞추는 직소 퍼즐이에요. 내 사진을 골라 2×2부터 6×6까지 나만의 퍼즐로 만들 수도 있어요. 사진은 브라우저 안에서만 쓰이고 서버로 올라가지 않아요.', share:'내 사진으로 만든 퍼즐', score:2, note:'무료 · 로그인 없음 · 광고·결제 없음 · 영어·일본어·중국어(한국어 없음, 글이 거의 없음) · PC·휴대폰 · 브라우저에 저장 · 제작자가 AI 도움을 받았다고 표기'},
   {id:'hitofude', name:'한 붓 침묵 Hitofude', type:'PLAY', zone:'놀이 섬', url:'https://noren-hakoniwa.itch.io/hitofude', desc:'적들을 손가락 한 번으로 이어 그은 뒤 손을 떼면, 그은 순서대로 음악 박자에 맞춰 하나씩 터져요. 말을 걸던 적의 목소리가 중간에 뚝 끊기는 게 묘하게 웃긴 한 붓 퍼즐이에요.', share:'1분 승부 점수', score:2, note:'무료 · 로그인 없음 · 일본어만(글이 적어 해 볼 만함) · 휴대폰 세로 화면, PC 마우스 가능 · 1분 승부와 9개 스테이지'},
-  {id:'prism', name:'프리즘 Prism', type:'PLAY', zone:'놀이 섬', url:'https://twentysixgames.itch.io/prism', desc:'거울을 탭해 뒤집고 프리즘을 돌려 흰빛을 빨강·초록·파랑으로 나눠요. 빛을 섞어 크리스털마다 원하는 정확한 색을 보내 주는 빛 꺾기 퍼즐이에요. 50단계까지 있어요.', share:'최소 이동으로 푼 단계', score:2, note:'무료 · 로그인 없음 · 설치 없이 브라우저에서 바로 · 탭/클릭 조작이라 휴대폰도 가능 · 영어(글이 거의 없음) · 힌트·되돌리기 있음'},
   {id:'waggleCell', name:'와글와글 세포전', type:'PLAY', zone:'놀이 섬', url:'https://www.waggle.games/', desc:'조작은 핵 하나뿐인데, 따라다니는 세포 무리가 알아서 싸워서 판이 금방 시끌벅적해져요. 다른 사람들과 실시간으로 맞붙는 게임이라 짧게 한 판 붙어 보고 싶을 때 맞아요.', share:'살아남은 세포 군집', score:2, note:'무료 · 닉네임만 넣고 게스트로 바로 접속(기록은 이 기기에만) · 한국어 · PC·휴대폰 · 여울 게임터에서 발견'},
   {id:'smallgarden', name:'나의 작은 정원', type:'PLAY', zone:'놀이 섬', url:'https://plant-butler-qjo7-hrp7wu017-0798jihyuks-projects.vercel.app/', desc:'현실에서 해 볼 작은 일을 고르고 해낸 걸 기록하면 정원이 자라요. 달팽이 느리와 이야기하며 오늘도 내 속도로 일상을 되찾게 돕는 아늑한 정원 게임이에요.', share:'오늘 해낸 일과 자란 정원', score:2, note:'무료 · 로그인 없음 · 한국어 · 휴대폰은 화면 조이스틱 · 주소가 임시 배포 주소라 바뀔 수 있음 · 여울 게임터에서 발견'},
   {id:'sketchrush', name:'스케치 러시 Sketch Rush', type:'PLAY', zone:'놀이 섬', url:'https://www.yeoulgame.com/play/u7dedcab2', desc:'그리기보다 “언제 손을 떼느냐”가 승부인 반사 신경 게임이에요. 한 손으로 되니 지하철에서 한 판씩 하기 좋고, 펜마다 능력이 달라 고르는 맛도 있어요.', share:'최고 점수와 바꾼 펜', score:2, note:'무료 · 로그인 없음 · 여울 게임터에서 바로 실행 · 게임 화면은 영어 · 휴대폰 한 손 조작'},
@@ -604,7 +611,7 @@ const WORKS = [
   {id:'coaster', name:'롤러코스터 트랙 설계 3D', type:'LEARN', zone:'골목', side:'west', url:'https://chaneww.github.io/labs/physics/mechanics/roller_coaster.html', desc:'출발 언덕 높이, 루프 반지름, 두 번째 언덕 높이를 슬라이더로 바꾸고 출발시키면 카트가 3D 트랙을 달려요. 위치·운동 에너지와 루프를 통과할 수 있는지가 바로 숫자로 보여요.', share:'루프를 아슬아슬하게 통과한 설계', score:2, note:'무료 · 로그인 없음 · 한국어 · 마찰 켜고 끄기 · 드래그로 시점 회전 · 과학 가상 실험실(Science Virtual LAB) 안의 한 실험'},
   {id:'driplab', name:'DRIP LAB 드립 랩', type:'LEARN', zone:'골목', side:'west', url:'https://rir.life/lab/drip-lab', desc:'원두를 고르고 계량, 분쇄, 물 온도, 뜸 들이기, 물줄기까지 손으로 조작해 핸드드립 커피 한 잔을 내려요. V60 한 잔 기준 레시피를 따라가며 과정을 익혀요.', share:'완성된 커피 결과 캡처', score:2, note:'무료 · 로그인 없음 · 한국어 · 가볍게 과정을 익히는 체험(전문 교육용은 아니에요) · 개인 비영리 포트폴리오 프로젝트'},
   {id:'synfield', name:'SYNFIELD 신필드', type:'EXPLORE', zone:'골목', side:'east', url:'https://synfield.space/', desc:'손가락이나 마우스로 빛과 입자를 밀고 당기면 소리와 모양이 바뀌는 인터랙티브 세계 20곳이에요. 점수도 목표도 없이 빛의 현을 튕기고 별자리를 이어 봐요.', share:'마음에 든 세계 캡처', score:3, note:'무료 · 가입·설치 없음 · 영어 등 7개 언어(한국어 없음) · 휴대폰 터치 가능 · 카메라는 선택'},
-  {id:'wishtree', name:'오리어도록 소원나무', type:'EXPLORE', zone:'골목', side:'east', url:'https://oreadorok-wishes.satine1203.chatgpt.site/en/', desc:'민화풍 당산나무 아래에서 소원 종이를 골라 적어 가지에 걸어요. 다른 사람들이 건 소원도 나무에 함께 매달려 흔들려요.', share:'내가 건 소원 캡처', score:2, note:'무료 · 로그인 없음 · 오른쪽 위에서 한국어(KO)로 바꿀 수 있어요 · 다른 사람이 쓴 소원이 그대로 보여요'},
+  {id:'wishtree', name:'오리어도록 소원나무', type:'EXPLORE', zone:'광장', featured:true, url:'https://oreadorok-wishes.satine1203.chatgpt.site/en/', desc:'민화풍 당산나무 아래에서 소원 종이를 골라 적어 가지에 걸어요. 다른 사람들이 건 소원도 나무에 함께 매달려 흔들려요.', share:'내가 건 소원 캡처', score:2, note:'무료 · 로그인 없음 · 오른쪽 위에서 한국어(KO)로 바꿀 수 있어요 · 다른 사람이 쓴 소원이 그대로 보여요'},
   {id:'summit', name:'SUMMIT 서밋', type:'EXPLORE', zone:'골목', side:'east', url:'https://real5683.itch.io/summit', desc:'마터호른, 몽블랑, 후지산의 실제 고도 데이터로 만든 산을 올라요. 해의 위치와 산 그림자도 그 산의 위도·경도와 날짜대로 계산돼서, 해가 지기 전에 정상에 닿아야 해요.', share:'정상 도착 화면 캡처', score:3, note:'무료 · 로그인 없음(브라우저에 저장) · 영어 · 휴대폰은 가로 화면 · 조작이 조금 어려운 편 · 제작자가 AI 도움을 받았다고 표기'},
   {id:'plinkwell', name:'Plinkwell', type:'CREATE', zone:'골목', side:'west', url:'https://kar1qan.itch.io/plinkwell', desc:'떨어지는 공이 튕길 줄을 최대 6개 그려요. 공이 줄에 닿을 때마다 음이 나서 나만의 반복 멜로디가 만들어져요. 판마다 조성과 박자가 바뀌어요.', share:'내가 만든 멜로디 화면 녹화', score:3, note:'영어 · 세로 화면 · 휴대폰·PC 브라우저'},
   {id:'catblock', name:'Cat and Block', type:'PLAY', zone:'놀이 섬', url:'https://paulrizzoli.itch.io/cat-and-block', desc:'부엌의 생쥐가 되어 가구 블록을 밀어 고양이를 모두 가둬요. 다 갇힌 고양이는 치즈로 변하고, 30초 안에 먹어야 해요.', share:'최고 스테이지 자랑', score:2, note:'영어 · 짧은 아케이드 퍼즐 · 목숨 4개'},
@@ -617,13 +624,23 @@ const WORKS = [
   {id:'museum', name:'작은 미술관', type:'CREATE', zone:'골목', side:'west', url:'https://museum3d-sundaypingpong.fly.dev', desc:'사람들이 올린 작품을 보고 내 작품도 걸 수 있는 3D 미술관.', share:'"내 그림 걸렸다" 인증', score:2},
   {id:'mellomi', name:'마시멜로미 광장', type:'CREATE', zone:'골목', side:'west', url:'https://marshmallowmee-plaza.pages.dev', desc:'내 캐릭터를 꾸며 광장에 올리고 미니게임으로 꾸밀 재료를 모아요.', share:'꾸민 캐릭터 캡처', score:2},
   {id:'julseo', name:'줄서 · 불구덩이', type:'EXPLORE', zone:'골목', side:'east', url:'https://julseo.co.kr', desc:'고민을 적고 줄 섰다가 차례가 오면 불구덩이에 던져요. 저장되지 않아요.', share:'"오늘 고민 태우고 왔다"', score:2},
-  {id:'eunha', name:'서울 밤하늘', type:'EXPLORE', zone:'골목', side:'east', url:'https://eunha.io/', desc:'불빛 때문에 안 보이는 별을 지금 이 시각 서울 하늘 그대로 띄워 줘요. 별 5천 개와 별자리 88개.', share:'"지금 우리 머리 위" 캡처', score:2},
+  {id:'eunha', name:'서울 밤하늘', type:'EXPLORE', zone:'광장', featured:true, url:'https://eunha.io/', desc:'불빛 때문에 안 보이는 별을 지금 이 시각 서울 하늘 그대로 띄워 줘요. 별 5천 개와 별자리 88개.', share:'"지금 우리 머리 위" 캡처', score:2},
   {id:'hangang', name:'K-한강', type:'EXPLORE', zone:'골목', side:'east', url:'https://k-hangang.com/world', desc:'서울에 가지 않아도 한강 둔치를 천천히 걸어 볼 수 있는 곳이에요. 목표도 점수도 없어서, 머리 식히고 싶을 때 몇 분 산책하듯 열어 보기 좋아요.', share:'랜선 한강 산책 영상', score:2},
   {id:'hypeseoul', name:'HypeSeoul', type:'EXPLORE', zone:'골목', side:'east', url:'https://hypeseoul.xyz/', desc:'서울 전체를 AI로 그린 한 장짜리 아이소메트릭 그림지도. 우리 동네를 찾아봐요.', share:'"우리 동네 찾았다" 캡처', score:3},
   {id:'lightsout', name:'오늘은 여기까지', type:'EXPLORE', zone:'골목', side:'east', url:'https://lightsout.goodthings.co.kr/', desc:'창가 다락방에서 남은 생각을 한 줄 적고 천장 등 끈을 당겨 하루를 꺼요.', share:'퇴근 후 마무리 루틴', score:2},
   {id:'bruno', name:'브루노 사이먼 3D 포트폴리오', type:'EXPLORE', zone:'골목', side:'east', url:'https://bruno-simon.com/', desc:'작은 자동차를 몰고 다니며 구경하는 3D 포트폴리오. 곳곳에 비밀과 업적이 숨어 있어요.', share:'운전 장면 화면 녹화', score:3, note:'해외 작품 · 영어'},
   {id:'wakato', name:'WAKATO 살아 있는 행성', type:'EXPLORE', zone:'골목', side:'east', url:'https://www.wakato.tech/', desc:'오사카의 실제 날씨에 따라 바뀌는 행성 모양 포트폴리오. 명령어를 치거나 날씨를 바꿔 가며 구경해요.', share:'날씨 바꾸는 화면 녹화', score:2, note:'일본어·영어 · 휴대폰은 세로 화면'},
-  {id:'haewoo', name:'해우소 · 속풀이 숲', type:'EXPLORE', zone:'골목', side:'east', url:'https://haewooso.net/', desc:'못 한 말을 적으면 똥이 되어 쌓이고, 꼰대 상사 인형을 때리고 물을 내려요.', share:'직장 스트레스 밈', score:2}
+  {id:'haewoo', name:'해우소 · 속풀이 숲', type:'EXPLORE', zone:'골목', side:'east', url:'https://haewooso.net/', desc:'못 한 말을 적으면 똥이 되어 쌓이고, 꼰대 상사 인형을 때리고 물을 내려요.', share:'직장 스트레스 밈', score:2},
+  // 2026-12-12 발굴·검토 통과 (scout/candidates.csv). isNew: 새로 들어옴 배지
+  {id:'snowedin', name:'Snowed In! 눈 덮인 마을', type:'PLAY', zone:'광장', featured:true, isNew:true, url:'https://j-selrak.itch.io/snowed-in', desc:'눈에 파묻힌 마을을 삽으로 치워 가며 구역마다 숨은 보물을 찾아요. 번 돈으로 도구를 업그레이드하면 더 넓게 치울 수 있고, 눈보라와 깜짝 사건이 끼어들어요. 자리를 비워도 돈이 쌓여요.', share:'다 치운 마을 전후 비교', score:3, note:'무료 · 로그인 없음 · 10개 언어 · 휴대폰은 드래그 · GameDev.tv 겨울 게임잼 2026 출품작'},
+  {id:'mazehold', name:'Mazehold 메이즈홀드', type:'PLAY', zone:'놀이 섬', isNew:true, url:'https://partynect.itch.io/mazehold', desc:'미로를 쌓아 몰려오는 적을 막는 협동 디펜스예요. 혼자서도 되고, 친구를 부르면 최대 8명이 한 미로를 같이 지켜요.', share:'친구랑 버틴 웨이브 수', score:2, note:'무료 · 한국어·영어 · PC·휴대폰 · 여럿이 할 때는 파티넥트에서 방을 열어요'},
+  {id:'digibonk', name:'디지봉크 DigiBonk', type:'PLAY', zone:'놀이 섬', isNew:true, url:'https://alstjq221.itch.io/digibonk', desc:'몬스터 동료와 함께 몰려오는 적을 버티는 3D 서바이버예요. 동료가 진화하고, 판을 거듭할수록 새 지역과 동료가 열려요. 매주 속성 시즌이 바뀌어요.', share:'진화한 동료와 버틴 시간', score:3, note:'무료 · 한국어 · 기기에 저장 · 휴대폰은 가로 화면에 조이스틱 · 개인 개발'},
+  {id:'tango', name:'탱고 Tango', type:'PLAY', zone:'놀이 섬', isNew:true, url:'https://tangogames.org/', desc:'6×6 칸에 해와 달을 같은 개수로 채우는 매일 논리 퍼즐이에요. 오늘 판을 놓쳐도 지난 퍼즐을 전부 다시 풀 수 있고, 연속 기록이 쌓여요.', share:'오늘 푼 시간', score:3, note:'무료 · 로그인 없음 · 영어(글이 거의 없음) · 휴대폰 가능 · 매일 새 퍼즐'},
+  {id:'nannin', name:'몇 명 몇 다리 何人何脚', type:'PLAY', zone:'놀이 섬', isNew:true, url:'https://nkworks-games.com/nannin-nankyaku/', desc:'버튼 두 개로 박자를 맞춰 여럿이 다리를 묶고 걸어요. 사람이 늘어날수록 박자가 꼬여서, 몇 명까지 버티나가 승부예요.', share:'"몇 명까지 갔어요?" 기록', score:2, note:'무료 · 로그인 없음 · 일본어(글이 거의 없음) · 휴대폰·PC'},
+  {id:'dragonsweeper', name:'드래곤스위퍼 Dragonsweeper', type:'PLAY', zone:'놀이 섬', isNew:true, url:'https://danielben.itch.io/dragonsweeper', desc:'지뢰찾기에 RPG를 섞었어요. 숫자는 주변 몬스터 힘의 합이고, 체력을 아껴 가며 몬스터를 잡아 레벨을 올린 뒤 마지막에 드래곤을 쓰러뜨려요.', share:'드래곤 잡은 판', score:3, note:'무료 · 로그인 없음 · 영어(글이 적음) · 휴대폰 조작은 아직 확인 전'},
+  {id:'enclose', name:'말 가두기 enclose.horse', type:'PLAY', zone:'골목', side:'west', isNew:true, url:'https://enclose.horse', desc:'정해진 개수의 벽만으로 말이 뛰어놀 울타리를 최대한 넓게 쳐요. 하루에 한 문제, 한 번만 낼 수 있고 다른 사람 점수와 최고 답을 볼 수 있어요.', share:'오늘 가둔 넓이', score:3, note:'무료 · 로그인 없음 · 영어(글이 거의 없음) · 매일 새 퍼즐'},
+  {id:'metazooa', name:'메타주아 Metazooa', type:'LEARN', zone:'골목', side:'east', isNew:true, url:'https://metazooa.com', desc:'오늘의 비밀 동물을 맞혀요. 동물 이름을 넣을 때마다 생물 계통수에서 얼마나 가까운지 보여 줘서, 20번 안에 좁혀 가며 동물 분류를 저절로 익혀요.', share:'몇 번 만에 맞혔는지', score:2, note:'무료 · 로그인 없음 · 영어 · 매일 새 문제'},
+  {id:'tinyworlds', name:'유리병 속 작은 세계 Tiny Worlds Under Glass', type:'PLAY', zone:'골목', side:'east', isNew:true, url:'https://okhhen.itch.io/tiny-worlds-under-glass', desc:'유리병 안의 작은 세계를 천천히 키우는 방치형 게임이에요. 세계 5곳과 트로피 41개가 있어서, 틈틈이 열어 자라는 걸 보는 맛이 있어요.', share:'키운 유리병 캡처', score:2, note:'무료 · 영어 · 휴대폰 가능'},
 ];
 // 마을 구석에 숨겨 둔 작품 (오호플 제작자가 만든 것만)
 const HIDDEN_WORKS = [
@@ -684,8 +701,19 @@ const ytOf = id => YT_WORKS.find(y=>y.id===id);
 const ALL_WORKS = WORKS.concat(HIDDEN_WORKS, FAITH_WORKS, TOOL_WORKS);
 // 지난 가게: 마을에서는 뺐지만 작품 페이지는 남겨 두는 곳
 const PAST_WORKS = [
+  {id:'prism', name:'프리즘 Prism', type:'PLAY', zone:'놀이 섬', url:'https://twentysixgames.itch.io/prism', desc:'거울을 탭해 뒤집고 프리즘을 돌려 흰빛을 빨강·초록·파랑으로 나눠요. 빛을 섞어 크리스털마다 원하는 정확한 색을 보내 주는 빛 꺾기 퍼즐이에요. 50단계까지 있어요.', share:'최소 이동으로 푼 단계', score:2, note:'무료 · 로그인 없음 · 설치 없이 브라우저에서 바로 · 탭/클릭 조작이라 휴대폰도 가능 · 영어(글이 거의 없음) · 힌트·되돌리기 있음', past:'2026-12-12', pastWhy:'작품 페이지가 사라져서(404) 마을에서 뺐어요.'},
   {id:'jaebeol', name:'재벌 못 되면 또 회귀함', type:'PLAY', zone:'놀이 섬', url:'https://dodamgames.itch.io/jaebeol', desc:'1997년으로 회귀해 2026년까지 1조를 모으는 재테크 시뮬레이션.', share:'회귀물 밈, 최종 자산 캡처', score:2, past:'2026-11-28', pastWhy:'웹에서 바로 하던 체험판이 내려가고 구글 플레이에서 앱을 내려받아야 하는 정식 게임으로 바뀌어서 마을에서 뺐어요.'},
   {id:'meokul', name:'먹을지도', type:'USE', zone:'도구 섬', url:'https://meokuljido.com/', desc:"유튜브 '먹을텐데'에 나온 식당 225곳을 지도로. 근처 순 정렬과 메뉴 랜덤 뽑기도 있어요.", share:'"오늘 점심 뽑기" 결과', score:2, past:'2026-11-21', pastWhy:'원래 주소(meokuljido.com)가 다른 서비스인 맛집나눔지도(matnaji.com)로 넘어가서 마을에서 뺐어요.'}
+];
+// 칸별 섬: 상황마다 대표작 하나 + 픽 (2026-12-12 큐레이션 미리보기, scout/curation-2026-12-12.md)
+const KANS = [
+  {e:'❄️', t:'겨울 시즌', s:'성탄·연말·새해에 맞는 것', rep:'snowedin', picks:['eunha','wishtree','hanjanhae','triplist']},
+  {e:'🥱', t:'심심할 때', s:'혼자 가볍게, 그런데 오래', rep:'beamline', picks:['dragonsweeper','enclose','tango','digibonk','nannin','heok','wizard','sajang','warlords','restorer','moonjar','fruitzip']},
+  {e:'📚', t:'배울 때', s:'하다 보면 저절로 알게 되는', rep:'myearthtoy', picks:['summit','hadal','metazooa','eightbil','kanjigarden','illog']},
+  {e:'🌙', t:'쉴 때', s:'점수 없이 천천히', rep:'lightsout', picks:['tinyworlds','smallgarden','synfield','hangang','bogidadi','sainokawara']},
+  {e:'💼', t:'일할 때', s:'설치·가입 없이 바로 쓰는 도구', rep:'hodadak', picks:['ezpz','devicecheck','triplist','fridge']},
+  {e:'🎨', t:'만들 때', s:'소리와 그림을 만들어 보는', rep:'pamun', picks:['plinkwell']},
+  {e:'👯', t:'같이 놀 때', s:'링크 하나로 여럿이', rep:'gonfetti', picks:['mazehold','imongu','waggleCell']}
 ];
 // 이럴 때 오호플: 상황으로 고르는 입구 (큰길 보기 맨 위 + 소개 페이지)
 const MOODS = [
@@ -698,7 +726,7 @@ const MOODS = [
   {e:'🎄', t:'크리스마스·연말 모임', s:'같이 하는 게임과 카드', href:'/season/christmas/'},
   {e:'🌅', t:'새해 운세·다짐', s:'무료 운세, 마음 비우기', href:'/season/new-year/'}
 ];
-const VACANTS = [1].map(i=>({id:'vacant'+i, name:'빈 가게', type:'USE', zone:'큰길', vacant:true, desc:'아직 비어 있는 큰길 자리예요. 여기에 들어올 작품을 기다리고 있어요.', share:'', score:0}));
+const VACANTS = [].map(i=>({id:'vacant'+i, name:'빈 가게', type:'USE', zone:'큰길', vacant:true, desc:'아직 비어 있는 큰길 자리예요. 여기에 들어올 작품을 기다리고 있어요.', share:'', score:0}));
 const PLAY_VACANTS = [1,2,3,4].map(i=>({id:'playvacant'+i, name:'빈 가게', type:'PLAY', zone:'놀이 섬', vacant:true, desc:'놀이 섬에 비어 있는 가게예요. 재밌는 놀이가 들어오면 간판이 걸려요.', share:'', score:1}));
 const TOOL_VACANTS = [1,2,3].map(i=>({id:'toolvacant'+i, name:'빈 가게', type:'USE', zone:'도구 섬', vacant:true, desc:'도구 섬에 비어 있는 가게예요. 쓸모 있는 도구가 들어오길 기다리고 있어요.', share:'', score:0}));
 const GALLERY = {id:'gallery', name:'ANIMAL ART GALLERY', type:'CREATE', zone:'큰길 끝', url:'https://ohopl.com/gallery/',
@@ -1101,7 +1129,7 @@ function makePortal(work, x, z){
   core.position.set(0,H*0.62,0.35); g.add(core);
   for(let k=0;k<2;k++){ const st=mesh(new THREE.BoxGeometry(4.8-k*0.8,0.3,1.0), k?'#efd29c':'#e2bf83'); st.position.set(0,0.15+k*0.3,0.9+k*-0.15+ (k?0:0.45)); g.add(st); }
   const star=mesh(new THREE.OctahedronGeometry(0.42,0),'#ffc83d',{emissive:'#5a4300'}); star.position.y=H+2.05+0.75; g.add(star);
-  const sg=sign(work.name, T.color, 3.9, '이번 주 광장', 'wood'); sg.position.set(0,H+3.85,0.1); g.add(sg);
+  const sg=sign(work.name, T.color, 3.9, '겨울 시즌', 'wood'); sg.position.set(0,H+3.85,0.1); g.add(sg);
   g.position.set(x,0,z); g.lookAt(x*2,0,z*2);
   scene.add(g); tagClick(g, work.id);
   g.userData.star=star; g.userData.core=core;
@@ -2406,7 +2434,7 @@ function openCard(id){
   const T=TYPES[w.type];
   const band=$('cardBand'); band.style.setProperty('--c', w.vacant ? '#9aa0b4' : T.color); band.dataset.glyph = w.name.replace(/[^가-힣A-Za-z0-9]/g,'').slice(0,1);
   $('cardBadges').innerHTML='';
-  const badges = w.vacant ? ['입점 대기', w.zone] : [T.ko, w.zone]; if(w.featured) badges.push('이번 주 광장'); if(w.moved) badges.push('이사 옴'); if(ytOf(id)) badges.push('▶ 오호아재 영상'); if(visited.includes(id)) badges.push('도장 받음');
+  const badges = w.vacant ? ['입점 대기', w.zone] : [T.ko, w.zone]; if(w.featured) badges.push('겨울 시즌 광장'); if(w.isNew) badges.push('새로 들어옴'); if(w.moved) badges.push('이사 옴'); if(ytOf(id)) badges.push('▶ 오호아재 영상'); if(visited.includes(id)) badges.push('도장 받음');
   badges.forEach(b=>{ const s=document.createElement('span'); s.className='badge'; s.textContent=b; $('cardBadges').appendChild(s); });
   $('cardTitle').textContent=w.name;
   $('cardDesc').textContent=w.desc;
@@ -2425,7 +2453,7 @@ function openCard(id){
     : w.moved ? '반응이 좋아서 이번 주 골목에서 큰길로 이사 왔어요.'
     : w.zone==='골목' ? '골목에서 막 문을 연 가게예요. 매주 반응을 보고 큰길로 이사할 가게를 골라요.'
     : w.zone==='큰길' ? '찾아오는 사람이 많은 큰길 가게예요.'
-    : w.featured ? '이번 주 분수 광장 포털에 걸린 작품이에요.' : '분수 광장 둘레에 자리 잡은 가게예요.';
+    : w.featured ? '겨울 시즌 동안 분수 광장 포털에 걸린 작품이에요.' : '분수 광장 둘레에 자리 잡은 가게예요.';
   const act=$('cardActions'); act.innerHTML='';
   if(w.soon){
     const b=document.createElement('span'); b.className='btn go'; b.setAttribute('aria-disabled','true'); b.textContent='곧 개장'; act.appendChild(b);
@@ -2496,7 +2524,7 @@ function aboutHTML(h){
   <p>오호플(OHOPL)은 AI로 만든 게임, 도구, 신기한 웹서비스를 동물 친구가 되어 걸어 다니며 구경하는 창작 마을이에요. 설치도 가입도 필요 없어요. 휴대폰, 태블릿, PC 어디서든 바로 들어와요.</p>
   <p>지금 마을에는 작품 ${WORKS.length}곳이 문을 열었고, 마을 구석에 숨은 가게도 있어요. 작품은 각 제작자의 사이트에서 운영되고, 오호플은 재미있는 작품을 골라 소개하고 연결해요.</p>
   <div class="about-grid">
-    <div><h3>이번 주 광장</h3><p>분수 둘레 포털에 걸린 작품이에요. ${feat}.</p></div>
+    <div><h3>겨울 시즌 광장</h3><p>성탄·연말·새해 동안 분수 둘레 포털에 걸린 작품이에요. ${feat}.</p></div>
     <div><h3>놀이 ${countType('PLAY')}곳</h3><p>친구를 불러 한 판 하는 게임부터 인생 시뮬레이션까지 있어요.</p></div>
     <div><h3>도구 ${countType('USE')}곳</h3><p>파일 고치기, 여행 짐 싸기처럼 생활에 쓸모 있는 웹서비스예요.</p></div>
     <div><h3>만들기 ${countType('CREATE')}곳</h3><p>손짓으로 연주하고, 사진을 찍고, 그림을 거는 곳이에요.</p></div>
@@ -2678,7 +2706,7 @@ function renderTiles(){
   const ft=$('faithTiles'); ft.innerHTML=''; FAITH_WORKS.filter(match).forEach(w=>ft.appendChild(tile(w,false)));
   // 도구 섬·성소 언덕 칩을 고르면 그 구역만
   $('playIntro').hidden = !!area || !!q || !(filter==='ALL'||filter==='PLAY');
-  $('moods').hidden = !!area || !!q || filter!=='ALL';
+  $('moods').hidden = true; $('kans').hidden = !!area || !!q || filter!=='ALL';
   $('islandIntro').hidden = area!=='island'; $('islandMeta').textContent='AI 연구소 · 창작 작업실 · 생산성 센터 · 1인 개발자 상점 · 도구 '+TOOL_WORKS.length+'곳';
   for(const id of ['featTitle','feat','allTitle','tiles']) if(area) $(id).hidden=true; else if(id==='allTitle'||id==='tiles') $(id).hidden=false;
   $('toolTitle').hidden = $('toolTiles').hidden = area==='faith' || !tt.children.length;
@@ -2700,6 +2728,17 @@ $('goIsland').addEventListener('click', ()=>{ showGrid(false); player.x=TOOL_C.x
 $('goPlay').addEventListener('click', ()=>{ showGrid(false); player.x=PLAY_C.x+47; player.z=0; player.yaw=-Math.PI/2; camYaw=Math.PI/2; toast('놀이 섬에 왔어요. 회전목마 쪽으로 가 보세요'); });
 $('q').addEventListener('input', renderTiles);
 buildChips();
+(function(){ const row=$('kanRow'); if(!row) return; const short=n=>n.replace(/\s*[A-Za-z].*$/,'').trim()||n;
+  KANS.forEach(k=>{ const w=byId[k.rep]; if(!w) return; const c=document.createElement('div'); c.className='kan';
+    const h=document.createElement('h4'); h.innerHTML='<span>'+k.e+' '+k.t+'</span><small>'+k.s+'</small>'; c.appendChild(h);
+    const b=document.createElement('button'); b.type='button'; b.className='rep';
+    const th = THUMBS.has(w.id) ? '<img class="th" alt="" loading="lazy" src="'+THUMB_BASE+w.id+'.webp">' : '<span class="th">'+k.e+'</span>';
+    b.innerHTML=th+'<span><i>대표작'+(w.isNew?' · 새로 들어옴':'')+'</i><b>'+w.name+'</b><small>'+w.desc.slice(0,52)+'…</small></span>';
+    b.addEventListener('click',()=>{ track('kan', k.t+':'+w.id); openCard(w.id); }); c.appendChild(b);
+    const ps=document.createElement('div'); ps.className='picks';
+    k.picks.map(id=>byId[id]).filter(Boolean).forEach(p=>{ const pb=document.createElement('button'); pb.type='button'; pb.className='pick'+(p.isNew?' new':''); pb.textContent=(p.isNew?'🆕 ':'')+short(p.name);
+      pb.addEventListener('click',()=>{ track('kan', k.t+':'+p.id); openCard(p.id); }); ps.appendChild(pb); });
+    c.appendChild(ps); row.appendChild(c); }); })();
 (function(){ const row=$('moodRow'); MOODS.forEach(m=>{ const b=document.createElement('button'); b.type='button'; b.className='mood';
   b.innerHTML='<span class="me">'+m.e+'</span><b>'+m.t+'</b><small>'+m.s+'</small>';
   b.addEventListener('click',()=>{ track('mood', m.t);

@@ -20,3 +20,11 @@
 - `scout/candidates.csv` 추가: 지금까지 본 후보 전부(124줄), 발견처·확인 방법·판정·근거.
 - `CLAUDE.md`가 두 파일을 가리키게 고침. index.html·main은 그대로.
 
+### 2026-12-12 (3) 섬 미리보기 (브랜치 `curation/2026-12-12`, main 그대로)
+- 만두 OK(👍)로 구성안을 index.html에 반영. 미리보기: https://ohopl-git-curation-2026-12-12-daniel-kims-projects-88cea75e.vercel.app/ (Vercel 보호: 오호플 프로젝트 주인 팀 계정으로 로그인해야 열림. mandubird@gmail.com Vercel 계정은 '접근 요청' 화면이 뜸)
+- 큰길 보기 맨 위 '이럴 때 오호플'(MOODS)을 숨기고 **칸별 섬(KANS)** 카드로 바꿈: 겨울 시즌·심심할 때·배울 때·쉴 때·일할 때·만들 때·같이 놀 때. 칸마다 대표작 1개 + 픽. 데이터는 index.html의 `const KANS`.
+- 분수 광장 포털 4개를 **겨울 시즌 광장**으로: Snowed In!(새), 서울 밤하늘, 오리어도록 소원나무, 한잔해. 원래 포털이던 80억 분의 1 → 큰길(빈 가게 자리), 보기다디 → 동쪽 골목, 딸깍 포토부스 → 서쪽 골목. 시즌이 끝나면(1월 중순) 다시 바꿀 것.
+- 새 작품 9개(`isNew:true`, '새로 들어옴' 배지): 놀이 섬 Mazehold·DigiBonk·Tango·何人何脚·Dragonsweeper(빈 가게 4칸 + 프리즘 자리), 서쪽 골목 enclose.horse, 동쪽 골목 Metazooa·Tiny Worlds Under Glass, 광장 Snowed In!.
+- 프리즘(404) → PAST_WORKS(지난 가게).
+- 확인한 것: 데이터 문법, 칸 id 전부 존재, SEO 빌드(새 /w/ 페이지 생성), 놀이 섬 35칸 꽉 참, 골목 13·13(시뮬레이션상 18칸까지 들어감), Vercel 배포 성공. 못 한 것: 화면 직접 보기(미리보기 로그인 벽), 폰 실기기, 뺌 후보 정리(만두 결정 전이라 그대로 둠).
+

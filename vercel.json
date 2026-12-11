@@ -4,6 +4,17 @@
   "installCommand": "echo skip",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.ohopl.com"
+        }
+      ],
+      "destination": "https://ohopl.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/posts/travel-packing-checklist/",
       "destination": "/w/triplist/",
       "permanent": true
@@ -32,6 +43,23 @@
       "source": "/posts/check-used-laptop-monitor",
       "destination": "/w/devicecheck/",
       "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "ohopl.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ]
 }

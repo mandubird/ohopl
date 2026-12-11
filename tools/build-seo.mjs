@@ -45,6 +45,14 @@ const byIdW = Object.fromEntries(works.map(w => [w.id, w]));
 const posts = POSTS.filter(p => p.date <= today && p.approved !== false).sort((a, b) => b.date.localeCompare(a.date));
 const postUrl = p => `${BASE}/posts/${p.slug}/`;
 const postsFor = id => posts.filter(p => (p.sections || []).some(s => (s.picks || []).some(([pid]) => pid === id)));
+// 작품 페이지에 붙일 '오호플이 직접 써 보고 남긴 말' (발견 노트에서 이 작품에 쓴 한 줄들). 2026-12-12 색인 보강
+const notesFor = id => posts.flatMap(p => (p.sections || []).flatMap(s => (s.picks || []).filter(([pid, line]) => pid === id && line).map(([, line]) => ({line, p}))));
+// 한 작품만 다룬 발견 노트(플레이 기록) — 도입부 두 문단을 작품 페이지에 발췌
+const soloPostFor = id => posts.find(p => { const ids = new Set(); (p.sections || []).forEach(s => (s.picks || []).forEach(([pid]) => ids.add(pid))); return ids.size === 1 && ids.has(id); });
+// 작품 페이지 수정일: 매 빌드 날짜 대신, 이 작품을 다룬 가장 최근 글 날짜 (구글이 lastmod를 믿게)
+const lastFor = id => postsFor(id).map(p => p.date).sort().pop() || today;
+// 받침에 맞는 조사 (한글로 끝나면 은/는·을/를을 골라 붙이고, 영어 등으로 끝나면 은(는)처럼 둘 다)
+const josa = (word, a, b) => { const c = String(word).trim().slice(-1).charCodeAt(0); if (c >= 0xAC00 && c <= 0xD7A3) return word + ((c - 0xAC00) % 28 ? a : b); return `${word}${a}(${b})`; };
 const kdate = d => { const [y, m, dd] = d.split('-').map(Number); return `${y}년 ${m}월 ${dd}일`; };
 const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 
@@ -106,14 +114,21 @@ for (const w of works) {
   const desc = desc0.slice(0, 155);
   const kw = [w.name, T.ko, ...(T.kw || '').split(' '), PLACE(w), 'AI로 만든', '무료 웹', '오호플'].filter(Boolean);
   const qa = [
-    [`${w.name}은(는) 어떤 서비스인가요?`, w.desc],
-    [`${w.name}은(는) 어디서 해 볼 수 있나요?`, `${hostOf(w.url)} 에서 바로 열 수 있어요. 오호플 3D 마을에서는 ${PLACE(w)}에 있어요.`],
-    ...(w.note ? [[`${w.name}을(를) 쓰기 전에 알아둘 점이 있나요?`, w.note]] : []),
-    [`${w.name}은(는) 어떻게 즐기면 좋나요?`, w.share ? `오호플 추천 포인트: ${w.share}.` : `${T.ko} 작품이에요.`]];
+    [`${josa(w.name, '은', '는')} 어떤 서비스인가요?`, w.desc],
+    [`${josa(w.name, '은', '는')} 어디서 해 볼 수 있나요?`, `${hostOf(w.url)} 에서 바로 열 수 있어요. 오호플 3D 마을에서는 ${PLACE(w)}에 있어요.`],
+    ...(w.note ? [[`${josa(w.name, '을', '를')} 쓰기 전에 알아둘 점이 있나요?`, w.note]] : []),
+    [`${josa(w.name, '은', '는')} 어떻게 즐기면 좋나요?`, w.share ? `오호플 추천 포인트: ${w.share}.` : `${T.ko} 작품이에요.`]];
+  // 2026-12-12 색인 보강: 이 작품만 다룬 플레이 기록이 있으면 그 글의 질문·답도 함께 (작품 페이지 고유 본문을 늘림)
+  const solo = soloPostFor(w.id);
+  const faqAll = qa.concat((solo && Array.isArray(solo.faq)) ? solo.faq.filter(f => Array.isArray(f) && f[0] && f[1]) : []);
+  const notes = notesFor(w.id).filter((n, i, a) => a.findIndex(m => m.line === n.line) === i);
+  const soloIntro = solo ? (Array.isArray(solo.intro) ? solo.intro : [solo.intro]).filter(t => typeof t === 'string' && t.trim()).slice(0, 2) : [];
+  const modified = lastFor(w.id);
   const ld = {'@context':'https://schema.org','@graph':[
     {'@type':'WebApplication','@id':url+'#app','name':w.name,'url':w.url,'description':w.desc,'applicationCategory':APPCAT[w.type],'operatingSystem':'웹 브라우저','inLanguage':'ko','keywords':kw.join(', '),...(thumb(w)?{'image':thumb(w),'screenshot':thumb(w)}:{})},
-    {'@type':'WebPage','@id':url,'url':url,'name':title,'description':desc,'inLanguage':'ko','isPartOf':{'@id':BASE+'/#website'},'about':{'@id':url+'#app'},'dateModified':today,...(thumb(w)?{'primaryImageOfPage':thumb(w)}:{})},
-    {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'오호플','item':BASE+'/'},{'@type':'ListItem','position':2,'name':'작품 목록','item':BASE+'/works/'},{'@type':'ListItem','position':3,'name':T.ko,'item':`${BASE}/works/${SLUG[w.type]}/`},{'@type':'ListItem','position':4,'name':w.name,'item':url}]}]};
+    {'@type':'WebPage','@id':url,'url':url,'name':title,'description':desc,'inLanguage':'ko','isPartOf':{'@id':BASE+'/#website'},'about':{'@id':url+'#app'},'dateModified':modified,...(thumb(w)?{'primaryImageOfPage':thumb(w)}:{})},
+    {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'오호플','item':BASE+'/'},{'@type':'ListItem','position':2,'name':'작품 목록','item':BASE+'/works/'},{'@type':'ListItem','position':3,'name':T.ko,'item':`${BASE}/works/${SLUG[w.type]}/`},{'@type':'ListItem','position':4,'name':w.name,'item':url}]},
+    {'@type':'FAQPage','@id':url+'#faq','mainEntity':faqAll.map(([q, a]) => ({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}}))}]};
   // 비슷한 작품: 페이지마다 다른 6개가 나오게 (작품 id로 정한 순서, 같은 장소 작품을 먼저)
   const hsh = t => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
   const related = works.filter(x => x.type === w.type && x.id !== w.id)
@@ -124,8 +139,11 @@ ${thumb(w) ? `<img class="shot" src="${thumb(w)}" alt="오호플이 고른 ${esc
 <p class="lead">${esc(w.desc)}</p>
 <div class="btns"><a class="btn" href="${esc(w.url)}" rel="noopener" target="_blank">${esc(w.name)} 열기 ↗</a><a class="btn ghost" href="/#w-${w.id}">3D 마을에서 보기</a></div>
 <h2>한눈에 보기</h2><dl><dt>종류</dt><dd>${T.ko}</dd><dt>마을 위치</dt><dd>${esc(PLACE(w))}</dd><dt>주소</dt><dd>${esc(hostOf(w.url))}</dd>${w.share ? `<dt>오호플 추천</dt><dd>${esc(w.share)}</dd>` : ''}${w.note ? `<dt>알아둘 점</dt><dd>${esc(w.note)}</dd>` : ''}</dl>
+${notes.length ? `<h2>오호플이 직접 써 보고 남긴 말</h2><div class="mlist">${notes.map(n => `<blockquote>${esc(n.line)}<br><small>— 발견 노트 <a href="/posts/${n.p.slug}/">${esc(n.p.title)}</a> (${kdate(n.p.date)})</small></blockquote>`).join('')}</div>` : ''}
+${soloIntro.length ? `<h2>직접 해 본 기록</h2>${soloIntro.map(t => `<p>${esc(t)}</p>`).join('')}<p><a href="/posts/${solo.slug}/">${esc(solo.title)} — 전체 기록 읽기</a></p>` : ''}
 ${(REVIEWS[w.id] || []).filter(reviewText).length ? `<h2>오호플 방문자 후기</h2>${REVIEWS[w.id].filter(reviewText).map(r => `<div class="review"><p>${esc(reviewText(r))}</p>${r.nickname ? `<small>${esc(String(r.nickname).slice(0, 20))} · </small>` : ''}${r.created_at ? `<small>${esc(String(r.created_at).slice(0, 10))}</small>` : ''}</div>`).join('')}<p><a href="/#w-${w.id}">3D 마을에서 후기 남기기</a></p>` : ''}
 ${postsFor(w.id).length ? `<h2>이 작품이 소개된 글</h2><ul>${postsFor(w.id).map(p => `<li><a href="/posts/${p.slug}/">${esc(p.title)}</a></li>`).join('')}</ul>` : ''}
+<h2>자주 묻는 질문</h2><div class="faq">${faqAll.map(([q, a]) => `<details open><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 ${related.length ? `<h2>비슷한 ${T.ko} 작품</h2><div class="grid">${related.map(card).join('')}</div>` : ''}`;
   fs.mkdirSync(path.join(ROOT, 'w', w.id), {recursive:true});
   fs.writeFileSync(path.join(ROOT, 'w', w.id, 'index.html'), head(title, desc, url, img, ld) + body + TRUST_LINE + foot);
@@ -299,7 +317,7 @@ for (const M of monthly) {
   fs.mkdirSync(path.join(ROOT, 'monthly'), {recursive: true});
   fs.writeFileSync(path.join(ROOT, 'monthly', 'index.html'), head('이달의 오호플 — 매달 새로 들어온 웹게임·웹 도구 정리', '매달 오호플에 새로 들어온 작품, 반응 1위 작품, 마을 소식을 정리한 월간 기록이에요.', url, BASE + '/og-image.png', ld) + body + foot);
 }
-const urls = [{loc:BASE+'/', imgs:[[BASE+'/og-image.png','오호플 OHOPL · 오늘의 호기심 플레이'], ...SHOTS.map(([f,alt])=>[`${BASE}/img/ohopl-${f}.webp`,alt])]}, {loc:BASE+'/about/', imgs:SHOTS.map(([f,alt])=>[`${BASE}/img/ohopl-${f}.webp`,alt]).concat(works.filter(w=>thumb(w)).map(w=>[thumb(w),`오호플이 고른 ${w.name}`]))}, {loc:BASE+'/works/'}, {loc:BASE+'/posts/'}, {loc:BASE+'/guide/'}, {loc:BASE+'/season/christmas/pick/'}, ...GUIDES.map(G=>({loc:`${BASE}/guide/${G.slug}/`})), {loc:BASE+'/about/policy/'}, {loc:BASE+'/privacy/'}, {loc:BASE+'/monthly/'}, ...monthly.map(M=>({loc:`${BASE}/monthly/${M.ym}/`, last:M.date})), ...posts.map(p => ({loc:postUrl(p), last:p.date})), ...SEASONS.map(S => ({loc:`${BASE}/season/${S.slug}/`})), ...Object.entries(CATEGORY_PAGES).filter(([k]) => works.some(w => w.type === k)).map(([k, C]) => ({loc:`${BASE}/works/${C.slug}/`})), {loc:BASE+'/gallery/'}, ...works.filter(w=>w.id!=='gallery').map(w => ({loc:pageUrl(w), img:thumb(w), t:w.name+' 첫 화면'}))];
+const urls = [{loc:BASE+'/', imgs:[[BASE+'/og-image.png','오호플 OHOPL · 오늘의 호기심 플레이'], ...SHOTS.map(([f,alt])=>[`${BASE}/img/ohopl-${f}.webp`,alt])]}, {loc:BASE+'/about/', imgs:SHOTS.map(([f,alt])=>[`${BASE}/img/ohopl-${f}.webp`,alt]).concat(works.filter(w=>thumb(w)).map(w=>[thumb(w),`오호플이 고른 ${w.name}`]))}, {loc:BASE+'/works/'}, {loc:BASE+'/posts/'}, {loc:BASE+'/guide/'}, {loc:BASE+'/season/christmas/pick/'}, ...GUIDES.map(G=>({loc:`${BASE}/guide/${G.slug}/`})), {loc:BASE+'/about/policy/'}, {loc:BASE+'/privacy/'}, {loc:BASE+'/monthly/'}, ...monthly.map(M=>({loc:`${BASE}/monthly/${M.ym}/`, last:M.date})), ...posts.map(p => ({loc:postUrl(p), last:p.date})), ...SEASONS.map(S => ({loc:`${BASE}/season/${S.slug}/`})), ...Object.entries(CATEGORY_PAGES).filter(([k]) => works.some(w => w.type === k)).map(([k, C]) => ({loc:`${BASE}/works/${C.slug}/`})), {loc:BASE+'/gallery/'}, ...works.filter(w=>w.id!=='gallery').map(w => ({loc:pageUrl(w), img:thumb(w), t:w.name+' 첫 화면', last:lastFor(w.id)}))];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`
   + urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${u.last || today}</lastmod>${(u.imgs || (u.img ? [[u.img, u.t]] : [])).map(([i, t]) => `<image:image><image:loc>${i}</image:loc><image:title>${esc(t)}</image:title></image:image>`).join('')}</url>`).join('\n') + '\n</urlset>\n');
 

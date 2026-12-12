@@ -43,4 +43,4 @@
 - 새 페이지 `hanneung/index.html` (주소 /hanneung/): 7×9 가로세로 낱말퍼즐 10문제(가로 5, 세로 5). 강감찬·동의보감·의자왕·진흥왕·흥선대원군·팔만대장경·경국대전·균역법·광해군·대동법. 시대 표시, 초성 힌트, 정답 보기, 맞히면 한 줄 해설, 진행은 브라우저(localStorage)에만 저장, 공유 버튼.
 - 문제·해설은 직접 씀(기출 문장 옮기지 않음, 사실만). 82회 일정(2027-02-13 심화만, 접수 1/12~1/19, 발표 2/26, 2027년 5회)은 고시위크 2026-10-30 기사 기준, 공식 사이트 확인 안내 붙임.
 - SEO: 제목·설명에 '한능검 82회', 시대별, FAQ 4개(FAQPage), BreadcrumbList. `tools/build-seo.mjs` 사이트맵에 /hanneung/ 추가.
-- 확인: JSON-LD 문법, 스크립트 문법, jsdom으로 10문제 풀기·오답·초성 힌트 동작. 못 한 것: 실제 폰 화면, 홈(index.html) 섬에 연결(만두 OK 후).
+- 확인: JSON-LD 문법, 스크립트 문법, jsdom으로 10문제 풀기·오답·초성 힌트 동작, 폭 500px 브라우저에서 화면·정답 입력 확인(판이 입력창에 가려져 판 최대 폭 340px로 줄임). Vercel 배포 성공. 미리보기: https://ohopl-git-hanneung-puzzle-daniel-kims-projects-88cea75e.vercel.app/hanneung/ (Vercel 로그인 필요, 만두 크롬). 못 한 것: 실제 폰, 홈(index.html) 섬에 연결(만두 OK 후).

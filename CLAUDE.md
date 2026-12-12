@@ -20,10 +20,12 @@
 
 ## 파일 지도
 - `index.html`: 칸별 섬 `KANS`(대표작+픽), 작품 목록 `WORKS`, `HIDDEN_WORKS`, `FAITH_WORKS`, `TOOL_WORKS`, `YT_WORKS`와 3D 섬 전부.
+- `hanneung/`: 한능검 낱말퍼즐(손으로 쓴 정적 페이지, 빌드가 건드리지 않음).
 - `content/`: 글(posts, guides, monthly, seasons). `tools/build-seo.mjs`: SEO 빌드.
 - `scout/`: 발굴·점검 기록(배포 제외). 오호아재 촬영 후보 `scout/OHOAJAE_IDEAS.md`(영상 찍을 작품 고를 때 여기부터, 찍으면 '찍음' 칸과 `YT_WORKS` 갱신), 방법서 `scout/PLAYBOOK.md`, 후보 기록장 `scout/candidates.csv`(엑셀로 열림), 최신 큐레이션 제안 `scout/curation-2026-12-12.md`.
 
 ## 진행 상황
+- 2026-12-12: 한능검 낱말퍼즐 10문제 미리보기 `hanneung/index.html`(브랜치 `hanneung-puzzle`). 오호플 자체 작품, '배울 때'. **만두 '올려줘' 대기** → main 반영 후 홈 섬에 연결 검토. 다음 퍼즐은 82회(2/13) 전에 시대별로 늘리는 안.
 - 2026-12-12: 섬 큐레이션 제안서 작성(브랜치 `curation/2026-12-12`). 칸별 대표작·픽·시즌 섬·쇼츠 문구·기존 87개 판정 포함. **만두 결정 대기** → 결정되면 index.html의 섬 구성에 반영.
 - 2026-12-12: 발굴 방법서(`scout/PLAYBOOK.md`)와 후보 기록장(`scout/candidates.csv`, 124줄: 기존 88 + 새 후보 8 + ChatGPT 추천·보류 37) 추가. ChatGPT 추천(11/22~24) 23개 재검토: 새로 건진 남김 후보 Mazehold·DigiBonk·Tango·何人何脚.
 - 2026-12-12: 섬 미리보기를 브랜치에 반영(칸별 섬 `KANS`, 겨울 시즌 광장, 새 작품 9개, 프리즘 지난 가게). → 같은 날 만두 OK로 main(실제 사이트)에 반영. 겨울 시즌 광장은 1월 중순에 원래대로 또는 다음 시즌으로 교체.

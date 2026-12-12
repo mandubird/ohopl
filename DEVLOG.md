@@ -37,3 +37,10 @@
 - 촬영 큐카드(Claude 아티팩트, 4화와 같은 형식): https://claude.ai/artifact/VcuuPPczfCG9bEeVRzbGBF
 - 세 게임을 직접 열어 규칙 확인 후 멘트 작성(내용은 `scout/OHOAJAE_IDEAS.md` '섬 정복 시리즈'). 작품 페이지 /w/beamline/, /w/dragonsweeper/, /w/enclose/ 실제 사이트에 있음 확인.
 - 사이트 코드(index.html)는 바꾸지 않음.
+
+### 2026-12-12 (6) 한능검 낱말퍼즐 미리보기 (브랜치 `hanneung-puzzle`, main 그대로)
+- 만두 "한능검 퍼즐 만들고" → 와디즈 벤치마킹 3차(mandu-plans `plans/wadiz-benchmark/2026-12-12-round3.md`)에서 추천한 시험 퍼즐 첫 시험. 오호플 '배울 때' 칸에 두는 오호플 자체 작품.
+- 새 페이지 `hanneung/index.html` (주소 /hanneung/): 7×9 가로세로 낱말퍼즐 10문제(가로 5, 세로 5). 강감찬·동의보감·의자왕·진흥왕·흥선대원군·팔만대장경·경국대전·균역법·광해군·대동법. 시대 표시, 초성 힌트, 정답 보기, 맞히면 한 줄 해설, 진행은 브라우저(localStorage)에만 저장, 공유 버튼.
+- 문제·해설은 직접 씀(기출 문장 옮기지 않음, 사실만). 82회 일정(2027-02-13 심화만, 접수 1/12~1/19, 발표 2/26, 2027년 5회)은 고시위크 2026-10-30 기사 기준, 공식 사이트 확인 안내 붙임.
+- SEO: 제목·설명에 '한능검 82회', 시대별, FAQ 4개(FAQPage), BreadcrumbList. `tools/build-seo.mjs` 사이트맵에 /hanneung/ 추가.
+- 확인: JSON-LD 문법, 스크립트 문법, jsdom으로 10문제 풀기·오답·초성 힌트 동작. 못 한 것: 실제 폰 화면, 홈(index.html) 섬에 연결(만두 OK 후).

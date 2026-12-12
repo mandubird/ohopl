@@ -94,7 +94,7 @@ const head = (title, desc, url, img, ld) => `<!doctype html><html lang="ko"><hea
 <header class="top"><a class="logo" href="/">오호플<small>오늘의 호기심 플레이</small></a><nav class="btns" style="margin:0"><a class="btn ghost" href="/about/">소개</a><a class="btn ghost" href="/posts/">발견 노트</a><a class="btn ghost" href="/works/">작품 전체</a></nav></header>`;
 const TRUST_LINE = `<p class="note">오호플이 작품을 고르고 소개하는 기준은 <a href="/about/policy/">큐레이션 원칙</a>에 적어 두었어요.</p>`;
 const TRUST = `<div class="trust"><div><b>직접 해 보고 골라요</b><p>운영자가 작품을 직접 열어 보고, 해 볼 만한 것만 소개해요.</p></div><div><b>휴대폰에서 되는지 확인해요</b><p>설치 없이 브라우저에서 열리는지, 휴대폰에서도 되는지 보고 알아둘 점에 적어요.</p></div><div><b>제작자가 원하면 바로 내려요</b><p>소개된 작품은 각 제작자가 운영해요. 내려 달라고 하면 바로 내려요.</p></div></div>`;
-const foot = `<footer><nav class="fhub"><div><b>분류</b><a href="/works/play/">놀이(웹게임)</a><a href="/works/tools/">도구</a><a href="/works/create/">만들기</a><a href="/works/learn/">배우기</a><a href="/works/explore/">탐험</a><a href="/works/">작품 전체</a></div><div><b>시즌</b><a href="/season/christmas/">크리스마스에 할 것</a><a href="/season/winter-break/">겨울방학에 할 것</a><a href="/season/new-year/">새해에 할 것</a></div><div><b>읽을거리</b><a href="/guide/">가이드</a><a href="/posts/">발견 노트</a><a href="/monthly/">이달의 오호플</a><a href="/gallery/">동물 미술관</a></div><div><b>오호플</b><a href="/about/">오호플이란?</a><a href="/about/policy/">큐레이션 원칙</a><a href="/privacy/">개인정보처리방침</a><a href="/">3D 마을 들어가기</a><a href="https://www.youtube.com/channel/UCvJzrFknk4V-WiTaJlCkZTQ" rel="me noopener">유튜브 오호아재</a><a href="https://blog.naver.com/mandubird/224482662045" rel="me noopener">네이버 블로그</a></div></nav><p>오호플은 AI로 만든 게임·도구·웹서비스를 직접 써 보고 골라 소개하는 3D 창작 마을이에요. 소개된 작품은 각 제작자가 운영하며, 제작자가 원하지 않으면 바로 내려요.</p><p>문의·작품 소개 신청 eunhaebleu@naver.com · © 2026 오호플</p></footer></div></body></html>`;
+const foot = `<footer><nav class="fhub"><div><b>분류</b><a href="/works/play/">놀이(웹게임)</a><a href="/works/tools/">도구</a><a href="/works/create/">만들기</a><a href="/works/learn/">배우기</a><a href="/works/explore/">탐험</a><a href="/works/">작품 전체</a></div><div><b>시즌</b><a href="/season/christmas/">크리스마스에 할 것</a><a href="/season/winter-break/">겨울방학에 할 것</a><a href="/season/new-year/">새해에 할 것</a></div><div><b>읽을거리</b><a href="/guide/">가이드</a><a href="/posts/">발견 노트</a><a href="/monthly/">이달의 오호플</a><a href="/gallery/">동물 미술관</a></div><div><b>오호플</b><a href="/about/">오호플이란?</a><a href="/about/policy/">큐레이션 원칙</a><a href="/terms/">이용 규칙</a><a href="/privacy/">개인정보처리방침</a><a href="/">3D 마을 들어가기</a><a href="https://www.youtube.com/channel/UCvJzrFknk4V-WiTaJlCkZTQ" rel="me noopener">유튜브 오호아재</a><a href="https://blog.naver.com/mandubird/224482662045" rel="me noopener">네이버 블로그</a></div></nav><p>오호플은 AI로 만든 게임·도구·웹서비스를 직접 써 보고 골라 소개하는 3D 창작 마을이에요. 소개된 작품은 각 제작자가 운영하며, 제작자가 원하지 않으면 바로 내려요.</p><p>문의·작품 소개 신청 eunhaebleu@naver.com · © 2026 오호플</p></footer></div></body></html>`;
 const card = w => { const T = D.TYPES[w.type], t = thumb(w);
   return `<a class="item" href="/w/${w.id}/">${t ? `<img src="${t}" alt="${esc(w.name)} 첫 화면 · 오호플" loading="lazy" width="640" height="480">` : `<div class="ph" style="background:${COLORS[w.type]}">${esc(w.name.replace(/[^가-힣A-Za-z0-9]/g,'').slice(0,1))}</div>`}<b>${esc(w.name)}</b><span>${T.ko} · ${esc(w.desc.slice(0, 46))}${w.desc.length > 46 ? '…' : ''}</span></a>`; };
 
@@ -248,6 +248,25 @@ const SHOTS = [
   fs.writeFileSync(path.join(ROOT, 'about', 'index.html'), head('오호플이란? — AI로 만든 게임·도구를 골라 모은 3D 창작 마을', `오호플(OHOPL, 오늘의 호기심 플레이)은 AI로 만든 웹게임·웹 도구·신기한 사이트 ${n}개를 직접 써 보고 골라 모은 3D 마을이에요. 무료, 설치 없이 브라우저에서.`, url, BASE + '/img/ohopl-village-aerial.webp', ld) + body + foot);
 }
 
+// 이용 규칙 (/terms/): 방문자가 남기는 후기·그림·반응의 규칙과 운영자의 관리 방법 (애드센스 사용자 제작 콘텐츠 정책 대비)
+{
+  const url = BASE + '/terms/';
+  const rules = [
+    ['오호플은 어떤 곳인가요', '오호플은 AI로 만든 게임·도구·웹서비스를 운영자가 직접 써 보고 골라 소개하는 사이트예요. 소개한 작품은 각 제작자가 자기 사이트에서 운영하고, 그 작품을 쓰는 동안에는 그 사이트의 약관과 개인정보처리방침이 적용돼요.'],
+    ['가입 없이 써요', '오호플은 회원가입이 없어요. 후기·그림·반응은 기기마다 만들어지는 임의 값으로만 구분하고, 이름이나 연락처와 연결하지 않아요. 자세한 내용은 개인정보처리방침에 있어요.'],
+    ['반응 버튼', '작품과 글 아래의 반응 버튼(재밌어요·신기해요·도움이 됐어요 등)은 한 기기에 한 번만 남고, 다시 누르면 취소돼요. 숫자는 실제로 누른 것만 세고, 운영자가 숫자를 꾸며 넣지 않아요. 프로그램으로 반복해 누르는 등 숫자를 부풀리는 행동은 막고, 발견하면 해당 기록을 지워요.'],
+    ['후기와 그림을 남길 때 지켜 주세요', '욕설·비하·혐오 표현, 다른 사람의 개인정보(이름·연락처·주소·얼굴 사진), 광고·홍보 링크와 도배, 성인·폭력·불법 내용, 다른 사람의 저작물을 허락 없이 올린 것은 남길 수 없어요.'],
+    ['운영자가 관리해요', '규칙에 어긋나는 후기·그림·반응은 알리지 않고 숨기거나 지울 수 있어요. 각 후기와 그림에는 신고 버튼이 있고, 신고가 들어오면 먼저 가린 뒤 확인해요. 같은 기기에서 짧은 시간에 연달아 남기는 것은 서버가 잠시 막아요.'],
+    ['광고', '오호플은 운영비를 위해 Google 애드센스 광고를 붙일 수 있어요. 광고와 반응 버튼·후기는 서로 연결되지 않고, 광고를 누르도록 권하거나 보상하지 않아요.'],
+    ['지우고 싶을 때', '내가 남긴 후기나 그림을 지우고 싶으면 이메일로 알려 주세요. 작품 제작자가 소개를 원하지 않을 때도 바로 내려요. eunhaebleu@naver.com'],
+    ['책임의 범위', '오호플은 작품을 소개하고 연결만 해요. 외부 작품의 내용, 결제, 개인정보 처리는 각 제작자에게 책임이 있어요. 오호플은 소개한 작품이 바뀌거나 닫힌 것을 알게 되면 소개를 고치거나 내려요.'],
+  ];
+  const ld = {'@context':'https://schema.org','@type':'WebPage','@id':url,'url':url,'name':'오호플 이용 규칙','inLanguage':'ko','isPartOf':{'@id':BASE+'/#website'},'publisher':{'@id':BASE+'/#org'},'dateModified':'2026-12-12'};
+  const body = `<main><h1>오호플 이용 규칙</h1><p class="lead">오호플을 쓰는 방법과, 방문자가 남기는 후기·그림·반응을 어떻게 다루는지 적었어요. 시행일 2026년 12월 12일.</p><ol class="rules">${rules.map(([h,p])=>`<li><b>${esc(h)}</b><p>${esc(p)}</p></li>`).join('')}</ol><p class="btns"><a class="btn" href="/privacy/">개인정보처리방침</a><a class="btn ghost" href="/about/policy/">큐레이션 원칙</a></p></main>`;
+  fs.mkdirSync(path.join(ROOT, 'terms'), {recursive: true});
+  fs.writeFileSync(path.join(ROOT, 'terms', 'index.html'), head('오호플 이용 규칙 — 후기·그림·반응 버튼 이용 안내', '오호플(ohopl.com) 이용 규칙: 가입 없이 쓰는 방법, 반응 버튼은 한 기기에 한 번, 후기·그림에 남길 수 없는 내용, 신고와 삭제, 광고와 외부 작품의 책임 범위.', url, BASE + '/og-image.png', ld) + body + foot);
+}
+
 // 큐레이션 원칙 (/about/policy/)
 {
   const url = BASE + '/about/policy/';
@@ -299,7 +318,7 @@ for (const M of monthly) {
   fs.mkdirSync(path.join(ROOT, 'monthly'), {recursive: true});
   fs.writeFileSync(path.join(ROOT, 'monthly', 'index.html'), head('이달의 오호플 — 매달 새로 들어온 웹게임·웹 도구 정리', '매달 오호플에 새로 들어온 작품, 반응 1위 작품, 마을 소식을 정리한 월간 기록이에요.', url, BASE + '/og-image.png', ld) + body + foot);
 }
-const urls = [{loc:BASE+'/', imgs:[[BASE+'/og-image.png','오호플 OHOPL · 오늘의 호기심 플레이'], ...SHOTS.map(([f,alt])=>[`${BASE}/img/ohopl-${f}.webp`,alt])]}, {loc:BASE+'/about/', imgs:SHOTS.map(([f,alt])=>[`${BASE}/img/ohopl-${f}.webp`,alt]).concat(works.filter(w=>thumb(w)).map(w=>[thumb(w),`오호플이 고른 ${w.name}`]))}, {loc:BASE+'/works/'}, {loc:BASE+'/posts/'}, {loc:BASE+'/guide/'}, {loc:BASE+'/season/christmas/pick/'}, ...GUIDES.map(G=>({loc:`${BASE}/guide/${G.slug}/`})), {loc:BASE+'/about/policy/'}, {loc:BASE+'/privacy/'}, {loc:BASE+'/monthly/'}, ...monthly.map(M=>({loc:`${BASE}/monthly/${M.ym}/`, last:M.date})), ...posts.map(p => ({loc:postUrl(p), last:p.date})), ...SEASONS.map(S => ({loc:`${BASE}/season/${S.slug}/`})), ...Object.entries(CATEGORY_PAGES).filter(([k]) => works.some(w => w.type === k)).map(([k, C]) => ({loc:`${BASE}/works/${C.slug}/`})), {loc:BASE+'/gallery/'}, ...works.filter(w=>w.id!=='gallery').map(w => ({loc:pageUrl(w), img:thumb(w), t:w.name+' 첫 화면'}))];
+const urls = [{loc:BASE+'/', imgs:[[BASE+'/og-image.png','오호플 OHOPL · 오늘의 호기심 플레이'], ...SHOTS.map(([f,alt])=>[`${BASE}/img/ohopl-${f}.webp`,alt])]}, {loc:BASE+'/about/', imgs:SHOTS.map(([f,alt])=>[`${BASE}/img/ohopl-${f}.webp`,alt]).concat(works.filter(w=>thumb(w)).map(w=>[thumb(w),`오호플이 고른 ${w.name}`]))}, {loc:BASE+'/works/'}, {loc:BASE+'/posts/'}, {loc:BASE+'/guide/'}, {loc:BASE+'/season/christmas/pick/'}, ...GUIDES.map(G=>({loc:`${BASE}/guide/${G.slug}/`})), {loc:BASE+'/about/policy/'}, {loc:BASE+'/privacy/'}, {loc:BASE+'/terms/'}, {loc:BASE+'/monthly/'}, ...monthly.map(M=>({loc:`${BASE}/monthly/${M.ym}/`, last:M.date})), ...posts.map(p => ({loc:postUrl(p), last:p.date})), ...SEASONS.map(S => ({loc:`${BASE}/season/${S.slug}/`})), ...Object.entries(CATEGORY_PAGES).filter(([k]) => works.some(w => w.type === k)).map(([k, C]) => ({loc:`${BASE}/works/${C.slug}/`})), {loc:BASE+'/gallery/'}, ...works.filter(w=>w.id!=='gallery').map(w => ({loc:pageUrl(w), img:thumb(w), t:w.name+' 첫 화면'}))];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`
   + urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${u.last || today}</lastmod>${(u.imgs || (u.img ? [[u.img, u.t]] : [])).map(([i, t]) => `<image:image><image:loc>${i}</image:loc><image:title>${esc(t)}</image:title></image:image>`).join('')}</url>`).join('\n') + '\n</urlset>\n');
 
@@ -501,11 +520,29 @@ for (const [dir, name] of [['works','작품 전체'],['posts','발견 노트'],[
   fs.writeFileSync(path.join(ROOT,'index.html'), idx);
 }
 
+// 한 번 눌러 남기는 반응 버튼 (설계: docs/REACTIONS.md, 서버: supabase/ohopl_rx.sql, 화면: /rx.js)
+// 작품 소개(/w/작품/) = 작품 반응(3D 마을 카드와 같은 숫자), 글(발견 노트·가이드·이달의 오호플·시즌) = 글 반응. 목록 화면에는 두지 않아요.
+{
+  const RXJS = `<!--RXJS--><script>window.RX_CFG={url:'https://qvfhqesqjymofstbfkfu.supabase.co',key:'sb_publishable_-VQtmA76QQk70fU5pF5Jvg_uv5yhFJO',pre:'ohopl_rx',site:'oh'};</script><script src="/rx.js" defer></script><!--/RXJS-->`;
+  const add = (rel, item, set) => {
+    const fp = path.join(ROOT, rel); if (!fs.existsSync(fp)) return 0;
+    let h = fs.readFileSync(fp, 'utf8').replace(/<!--RX-->[\s\S]*?<!--\/RX-->\n?/g, '').replace(/<!--RXJS-->[\s\S]*?<!--\/RXJS-->\n?/g, '');
+    if (!h.includes('<footer>')) return 0;
+    h = h.replace('<footer>', `<!--RX--><div class="rx" data-item="${item}" data-set="${set}" hidden></div><!--/RX-->\n<footer>`).replace('</body>', RXJS + '</body>');
+    fs.writeFileSync(fp, h); return 1;
+  };
+  let n = 0;
+  for (const w of works) if (w.id !== 'gallery') n += add(`w/${w.id}/index.html`, `w:${w.id}`, 'work');
+  const sub = dir => fs.existsSync(path.join(ROOT, dir)) ? fs.readdirSync(path.join(ROOT, dir), {withFileTypes:true}).filter(d => d.isDirectory()).map(d => `${dir}/${d.name}`) : [];
+  for (const d of [...sub('posts'), ...sub('guide'), ...sub('monthly'), ...sub('season')]) n += add(`${d}/index.html`, `p:/${d}/`, 'note');
+  console.log('reaction bars:', n);
+}
+
 // 애드센스 정책: 탐색용 화면·안내 화면에는 광고 코드를 두지 않아요 (목록·분류·개인정보처리방침).
 // 글이 있는 페이지(발견 노트 글, 가이드 글, 이달의 오호플 각 호, 작품 소개, 오호플이란, 계절 추천)에만 남겨요.
 {
   const ADS_RE = /<script async src="https:\/\/pagead2\.googlesyndication\.com[^>]*><\/script>\n?/g;
-  const NAV = ['works/index.html', 'posts/index.html', 'guide/index.html', 'monthly/index.html', 'privacy/index.html', 'about/policy/index.html'];
+  const NAV = ['works/index.html', 'posts/index.html', 'guide/index.html', 'monthly/index.html', 'privacy/index.html', 'terms/index.html', 'about/policy/index.html'];
   for (const d of fs.readdirSync(path.join(ROOT, 'works'), {withFileTypes:true})) if (d.isDirectory()) NAV.push(`works/${d.name}/index.html`);
   let n = 0;
   for (const f of NAV) { const fp = path.join(ROOT, f); if (!fs.existsSync(fp)) continue; const h = fs.readFileSync(fp, 'utf8'); const h2 = h.replace(ADS_RE, ''); if (h2 !== h) { fs.writeFileSync(fp, h2); n++; } }

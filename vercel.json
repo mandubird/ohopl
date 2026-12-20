@@ -32,6 +32,16 @@
       "source": "/posts/check-used-laptop-monitor",
       "destination": "/w/devicecheck/",
       "permanent": true
+    },
+    {
+      "source": "/w/prism",
+      "destination": "/works/",
+      "permanent": true
+    },
+    {
+      "source": "/w/prism/",
+      "destination": "/works/",
+      "permanent": true
     }
   ]
 }
